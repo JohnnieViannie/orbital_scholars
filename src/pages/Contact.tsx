@@ -6,9 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { useContent } from "@/contexts/ContentContext";
 
 const Contact = () => {
   const { toast } = useToast();
+  const { content } = useContent();
+  const { heroTitle, heroSubtitle, getInTouchTitle, getInTouchText, contactInfo } = content.contact;
+  
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -28,7 +32,6 @@ const Contact = () => {
 
   return (
     <Layout>
-      {/* Hero */}
       <section className="py-20 bg-gradient-hero relative overflow-hidden">
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -top-1/2 -right-1/4 w-[600px] h-[600px] rounded-full bg-primary/5 blur-3xl" />
@@ -43,18 +46,14 @@ const Contact = () => {
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
               Contact <span className="text-gradient">Us</span>
             </h1>
-            <p className="text-xl text-muted-foreground">
-              Have questions? We'd love to hear from you. Send us a message and we'll respond promptly.
-            </p>
+            <p className="text-xl text-muted-foreground">{heroSubtitle}</p>
           </motion.div>
         </div>
       </section>
 
-      {/* Contact Section */}
       <section className="py-24 bg-background">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-3 gap-12 max-w-6xl mx-auto">
-            {/* Contact Info */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -62,10 +61,8 @@ const Contact = () => {
               transition={{ duration: 0.5 }}
               className="lg:col-span-1"
             >
-              <h2 className="text-2xl font-bold text-foreground mb-6">Get in Touch</h2>
-              <p className="text-muted-foreground mb-8">
-                Whether you're a student looking for guidance or an institution wanting to partner, we're here to help.
-              </p>
+              <h2 className="text-2xl font-bold text-foreground mb-6">{getInTouchTitle}</h2>
+              <p className="text-muted-foreground mb-8">{getInTouchText}</p>
 
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
@@ -74,8 +71,9 @@ const Contact = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-foreground mb-1">Email</h4>
-                    <p className="text-muted-foreground">info@lanetechnologies.com</p>
-                    <p className="text-muted-foreground">support@lanetechnologies.com</p>
+                    {contactInfo.emails.map((email) => (
+                      <p key={email} className="text-muted-foreground">{email}</p>
+                    ))}
                   </div>
                 </div>
 
@@ -85,8 +83,9 @@ const Contact = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-foreground mb-1">Phone</h4>
-                    <p className="text-muted-foreground">+234 800 000 0000</p>
-                    <p className="text-muted-foreground">+234 900 000 0000</p>
+                    {contactInfo.phones.map((phone) => (
+                      <p key={phone} className="text-muted-foreground">{phone}</p>
+                    ))}
                   </div>
                 </div>
 
@@ -96,14 +95,13 @@ const Contact = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-foreground mb-1">Office</h4>
-                    <p className="text-muted-foreground">Lagos, Nigeria</p>
-                    <p className="text-muted-foreground">Monday - Friday, 9AM - 5PM</p>
+                    <p className="text-muted-foreground">{contactInfo.address}</p>
+                    <p className="text-muted-foreground">{contactInfo.hours}</p>
                   </div>
                 </div>
               </div>
             </motion.div>
 
-            {/* Contact Form */}
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -114,7 +112,6 @@ const Contact = () => {
               <div className="bg-card rounded-3xl p-8 border border-border shadow-lg">
                 <h3 className="text-xl font-bold text-foreground mb-6">Send us a Message</h3>
 
-                {/* Type Toggle */}
                 <div className="flex gap-4 mb-6">
                   <button
                     onClick={() => setFormData({ ...formData, type: "student" })}
@@ -187,11 +184,7 @@ const Contact = () => {
                   <Button
                     type="submit"
                     size="lg"
-                    className={`w-full ${
-                      formData.type === "student"
-                        ? "bg-gradient-primary"
-                        : "bg-gradient-gold"
-                    } hover:opacity-90 text-primary-foreground`}
+                    className={`w-full ${formData.type === "student" ? "bg-gradient-primary" : "bg-gradient-gold"} hover:opacity-90 text-primary-foreground`}
                   >
                     <Send className="w-5 h-5 mr-2" />
                     Send Message
