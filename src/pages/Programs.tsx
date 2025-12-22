@@ -5,25 +5,18 @@ import { Search, Clock, GraduationCap, DollarSign, Filter } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-
-const programs = [
-  { id: 1, name: "Bachelor of Computer Science", university: "MIT", duration: "4 years", type: "Undergraduate", tuition: "$55,000/year", country: "USA" },
-  { id: 2, name: "MBA - Business Administration", university: "Harvard University", duration: "2 years", type: "Postgraduate", tuition: "$75,000/year", country: "USA" },
-  { id: 3, name: "Master of Engineering", university: "University of Oxford", duration: "1 year", type: "Postgraduate", tuition: "£35,000/year", country: "UK" },
-  { id: 4, name: "Bachelor of Medicine (MBBS)", university: "Imperial College London", duration: "6 years", type: "Undergraduate", tuition: "£45,000/year", country: "UK" },
-  { id: 5, name: "Master of Data Science", university: "University of Toronto", duration: "2 years", type: "Postgraduate", tuition: "$30,000/year", country: "Canada" },
-  { id: 6, name: "Bachelor of International Business", university: "Tsinghua University", duration: "4 years", type: "Undergraduate", tuition: "$8,000/year", country: "China" },
-  { id: 7, name: "PhD in Artificial Intelligence", university: "University of Cambridge", duration: "3-4 years", type: "Doctorate", tuition: "£25,000/year", country: "UK" },
-  { id: 8, name: "Master of Public Health", university: "Peking University", duration: "2 years", type: "Postgraduate", tuition: "$6,000/year", country: "China" },
-];
-
-const types = ["All", "Undergraduate", "Postgraduate", "Doctorate"];
-const countries = ["All", "UK", "USA", "China", "Canada"];
+import { useContent } from "@/contexts/ContentContext";
 
 const Programs = () => {
+  const { content } = useContent();
+  const { heroTitle, heroSubtitle, programs } = content.programs;
+  
   const [search, setSearch] = useState("");
   const [selectedType, setSelectedType] = useState("All");
   const [selectedCountry, setSelectedCountry] = useState("All");
+
+  const types = ["All", ...new Set(programs.map(p => p.type))];
+  const countries = ["All", ...new Set(programs.map(p => p.country))];
 
   const filteredPrograms = programs.filter((prog) => {
     const matchesSearch = prog.name.toLowerCase().includes(search.toLowerCase()) ||
@@ -35,7 +28,6 @@ const Programs = () => {
 
   return (
     <Layout>
-      {/* Hero */}
       <section className="py-20 bg-gradient-hero relative overflow-hidden">
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -top-1/2 -right-1/4 w-[600px] h-[600px] rounded-full bg-primary/5 blur-3xl" />
@@ -50,9 +42,7 @@ const Programs = () => {
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
               Academic <span className="text-gradient">Programs</span>
             </h1>
-            <p className="text-xl text-muted-foreground mb-8">
-              Browse through undergraduate, postgraduate, and short courses from top universities.
-            </p>
+            <p className="text-xl text-muted-foreground mb-8">{heroSubtitle}</p>
 
             <div className="relative max-w-xl mx-auto">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
@@ -67,10 +57,8 @@ const Programs = () => {
         </div>
       </section>
 
-      {/* Filters & Listings */}
       <section className="py-16 bg-background">
         <div className="container mx-auto px-4">
-          {/* Filters */}
           <div className="flex flex-wrap items-center gap-4 mb-12">
             <div className="flex items-center gap-2 text-muted-foreground">
               <Filter className="w-5 h-5" />
@@ -108,7 +96,6 @@ const Programs = () => {
             </div>
           </div>
 
-          {/* Programs List */}
           <div className="space-y-4">
             {filteredPrograms.map((prog, index) => (
               <motion.div
