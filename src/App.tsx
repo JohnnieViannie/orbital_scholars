@@ -6,10 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ContentProvider } from "@/contexts/ContentContext";
 import Index from "./pages/Index";
 import About from "./pages/About";
-import Destinations from "./pages/Destinations";
-import Universities from "./pages/Universities";
-import Programs from "./pages/Programs";
-import HowItWorks from "./pages/HowItWorks";
+import Services from "./pages/Services";
 import Contact from "./pages/Contact";
 import Dashboard from "./pages/Dashboard";
 import NotFound from "./pages/NotFound";
@@ -26,10 +23,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/about" element={<About />} />
-            <Route path="/destinations" element={<Destinations />} />
-            <Route path="/universities" element={<Universities />} />
-            <Route path="/programs" element={<Programs />} />
-            <Route path="/how-it-works" element={<HowItWorks />} />
+            <Route path="/services" element={<Services />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/dashboard/*" element={<Dashboard />} />

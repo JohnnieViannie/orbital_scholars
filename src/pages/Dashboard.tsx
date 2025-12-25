@@ -3,58 +3,37 @@ import { Link, useLocation } from "react-router-dom";
 import { 
   LayoutDashboard, 
   FileText, 
-  Building2, 
-  GraduationCap, 
-  MapPin, 
-  Settings, 
   Menu, 
   X,
   ChevronRight,
   Image,
   Edit3,
   Plus,
-  Save
+  Save,
+  Trash2,
+  GraduationCap,
+  Home,
+  Info,
+  Phone,
+  MapPin,
+  Building2,
+  BookOpen,
+  HelpCircle
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { motion } from "framer-motion";
-
-const sidebarItems = [
-  { icon: LayoutDashboard, label: "Dashboard", path: "/dashboard" },
-  { icon: FileText, label: "Pages", path: "/dashboard/pages" },
-  { icon: Building2, label: "Universities", path: "/dashboard/universities" },
-  { icon: GraduationCap, label: "Programs", path: "/dashboard/programs" },
-  { icon: MapPin, label: "Destinations", path: "/dashboard/destinations" },
-  { icon: Image, label: "Media", path: "/dashboard/media" },
-  { icon: Settings, label: "Settings", path: "/dashboard/settings" },
-];
-
-// Editable content data
-const initialContent = {
-  hero: {
-    title: "Unlock Your International Education Journey",
-    subtitle: "Connecting ambitious African students with prestigious universities in the UK, USA, China, and beyond.",
-  },
-  about: {
-    mission: "To democratize access to international education for African students.",
-    vision: "To become Africa's leading study abroad platform.",
-  },
-  stats: [
-    { label: "Universities", value: "500+" },
-    { label: "Countries", value: "50+" },
-    { label: "Students", value: "10,000+" },
-    { label: "Success Rate", value: "95%" },
-  ],
-};
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useContent } from "@/contexts/ContentContext";
+import { Badge } from "@/components/ui/badge";
 
 const Dashboard = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [content, setContent] = useState(initialContent);
-  const [activeSection, setActiveSection] = useState("hero");
+  const { content, updateContent, updateNestedContent } = useContent();
   const { toast } = useToast();
-  const location = useLocation();
 
   const handleSave = () => {
     toast({
@@ -62,6 +41,32 @@ const Dashboard = () => {
       description: "Your content has been updated successfully.",
     });
   };
+
+  const handleImageUpload = (section: string, path: string) => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.onchange = (e) => {
+      const file = (e.target as HTMLInputElement).files?.[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const imageUrl = event.target?.result as string;
+          updateNestedContent(section as any, path, imageUrl);
+          toast({ title: "Image uploaded!", description: "The image has been updated." });
+        };
+        reader.readAsDataURL(file);
+      }
+    };
+    input.click();
+  };
+
+  const stats = [
+    { label: "Destinations", value: content.destinations.destinations.length, icon: MapPin },
+    { label: "Universities", value: content.universities.universities.length, icon: Building2 },
+    { label: "Programs", value: content.programs.programs.length, icon: BookOpen },
+    { label: "FAQs", value: content.howItWorks.faqs.length, icon: HelpCircle },
+  ];
 
   return (
     <div className="min-h-screen bg-background flex">
@@ -89,19 +94,22 @@ const Dashboard = () => {
         </div>
 
         <nav className="p-4 space-y-2">
-          {sidebarItems.map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${
-                location.pathname === item.path
-                  ? "bg-primary/10 text-primary"
-                  : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
-              } ${!sidebarOpen && "lg:justify-center lg:px-3"}`}
+          <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-4 px-4">
+            Content Manager
+          </div>
+          {[
+            { icon: Home, label: "Home Page" },
+            { icon: Info, label: "About Page" },
+            { icon: FileText, label: "Services" },
+            { icon: Phone, label: "Contact Page" },
+          ].map((item, i) => (
+            <div
+              key={item.label}
+              className={`flex items-center gap-3 px-4 py-3 rounded-xl text-muted-foreground hover:bg-muted/50 hover:text-foreground transition-all cursor-pointer ${!sidebarOpen && "lg:justify-center lg:px-3"}`}
             >
               <item.icon className="w-5 h-5 shrink-0" />
               {sidebarOpen && <span className="font-medium">{item.label}</span>}
-            </Link>
+            </div>
           ))}
         </nav>
       </aside>
@@ -138,7 +146,7 @@ const Dashboard = () => {
         <div className="p-6">
           {/* Quick Stats */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-            {content.stats.map((stat, i) => (
+            {stats.map((stat, i) => (
               <motion.div
                 key={stat.label}
                 initial={{ opacity: 0, y: 20 }}
@@ -146,169 +154,577 @@ const Dashboard = () => {
                 transition={{ delay: i * 0.1 }}
                 className="bg-card rounded-2xl p-6 border border-border"
               >
+                <div className="flex items-center gap-3 mb-2">
+                  <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                    <stat.icon className="w-5 h-5 text-primary" />
+                  </div>
+                </div>
                 <div className="text-3xl font-bold text-foreground mb-1">{stat.value}</div>
-                <div className="text-muted-foreground">{stat.label}</div>
+                <div className="text-muted-foreground text-sm">{stat.label}</div>
               </motion.div>
             ))}
           </div>
 
-          {/* Content Sections */}
-          <div className="grid lg:grid-cols-3 gap-6">
-            {/* Section Selector */}
-            <div className="bg-card rounded-2xl border border-border p-4">
-              <h3 className="font-bold text-foreground mb-4">Edit Sections</h3>
-              <div className="space-y-2">
-                {[
-                  { id: "hero", label: "Hero Section", icon: Edit3 },
-                  { id: "about", label: "About Content", icon: FileText },
-                  { id: "stats", label: "Statistics", icon: LayoutDashboard },
-                ].map((section) => (
-                  <button
-                    key={section.id}
-                    onClick={() => setActiveSection(section.id)}
-                    className={`w-full flex items-center justify-between p-4 rounded-xl transition-all ${
-                      activeSection === section.id
-                        ? "bg-primary/10 text-primary"
-                        : "hover:bg-muted/50 text-muted-foreground"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <section.icon className="w-5 h-5" />
-                      <span className="font-medium">{section.label}</span>
+          {/* Content Tabs */}
+          <Tabs defaultValue="home" className="w-full">
+            <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 mb-6 bg-muted/50 p-1 rounded-xl">
+              <TabsTrigger value="home" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-lg">
+                <Home className="w-4 h-4 mr-2" />
+                Home
+              </TabsTrigger>
+              <TabsTrigger value="about" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-lg">
+                <Info className="w-4 h-4 mr-2" />
+                About
+              </TabsTrigger>
+              <TabsTrigger value="services" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-lg">
+                <FileText className="w-4 h-4 mr-2" />
+                Services
+              </TabsTrigger>
+              <TabsTrigger value="contact" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-lg">
+                <Phone className="w-4 h-4 mr-2" />
+                Contact
+              </TabsTrigger>
+            </TabsList>
+
+            {/* Home Tab */}
+            <TabsContent value="home">
+              <div className="grid gap-6">
+                <Card className="border-border/50">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Edit3 className="w-5 h-5 text-primary" />
+                      Hero Section
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium text-foreground mb-2">Badge Text</label>
+                      <Input
+                        value={content.home.hero.badge}
+                        onChange={(e) => updateNestedContent('home', 'hero.badge', e.target.value)}
+                      />
                     </div>
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Editor */}
-            <div className="lg:col-span-2 bg-card rounded-2xl border border-border p-6">
-              {activeSection === "hero" && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="space-y-6"
-                >
-                  <h3 className="text-xl font-bold text-foreground">Edit Hero Section</h3>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">
-                      Main Title
-                    </label>
-                    <Input
-                      value={content.hero.title}
-                      onChange={(e) =>
-                        setContent({
-                          ...content,
-                          hero: { ...content.hero, title: e.target.value },
-                        })
-                      }
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">
-                      Subtitle
-                    </label>
-                    <Textarea
-                      value={content.hero.subtitle}
-                      onChange={(e) =>
-                        setContent({
-                          ...content,
-                          hero: { ...content.hero, subtitle: e.target.value },
-                        })
-                      }
-                      rows={3}
-                    />
-                  </div>
-                  <div className="p-4 rounded-xl bg-sage/50 border border-border">
-                    <h4 className="font-medium text-foreground mb-2">Preview</h4>
-                    <h2 className="text-2xl font-bold text-foreground mb-2">{content.hero.title}</h2>
-                    <p className="text-muted-foreground">{content.hero.subtitle}</p>
-                  </div>
-                </motion.div>
-              )}
-
-              {activeSection === "about" && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="space-y-6"
-                >
-                  <h3 className="text-xl font-bold text-foreground">Edit About Content</h3>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">
-                      Mission Statement
-                    </label>
-                    <Textarea
-                      value={content.about.mission}
-                      onChange={(e) =>
-                        setContent({
-                          ...content,
-                          about: { ...content.about, mission: e.target.value },
-                        })
-                      }
-                      rows={3}
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">
-                      Vision Statement
-                    </label>
-                    <Textarea
-                      value={content.about.vision}
-                      onChange={(e) =>
-                        setContent({
-                          ...content,
-                          about: { ...content.about, vision: e.target.value },
-                        })
-                      }
-                      rows={3}
-                    />
-                  </div>
-                </motion.div>
-              )}
-
-              {activeSection === "stats" && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="space-y-6"
-                >
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-xl font-bold text-foreground">Edit Statistics</h3>
-                    <Button variant="outline" size="sm">
-                      <Plus className="w-4 h-4 mr-2" />
-                      Add Stat
-                    </Button>
-                  </div>
-                  <div className="grid md:grid-cols-2 gap-4">
-                    {content.stats.map((stat, index) => (
-                      <div key={index} className="p-4 rounded-xl border border-border space-y-3">
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-sm font-medium text-foreground mb-2">Title</label>
                         <Input
-                          value={stat.label}
-                          onChange={(e) => {
-                            const newStats = [...content.stats];
-                            newStats[index].label = e.target.value;
-                            setContent({ ...content, stats: newStats });
-                          }}
-                          placeholder="Label"
-                        />
-                        <Input
-                          value={stat.value}
-                          onChange={(e) => {
-                            const newStats = [...content.stats];
-                            newStats[index].value = e.target.value;
-                            setContent({ ...content, stats: newStats });
-                          }}
-                          placeholder="Value"
+                          value={content.home.hero.title}
+                          onChange={(e) => updateNestedContent('home', 'hero.title', e.target.value)}
                         />
                       </div>
-                    ))}
+                      <div>
+                        <label className="block text-sm font-medium text-foreground mb-2">Highlighted Word</label>
+                        <Input
+                          value={content.home.hero.titleHighlight}
+                          onChange={(e) => updateNestedContent('home', 'hero.titleHighlight', e.target.value)}
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-foreground mb-2">Subtitle</label>
+                      <Textarea
+                        value={content.home.hero.subtitle}
+                        onChange={(e) => updateNestedContent('home', 'hero.subtitle', e.target.value)}
+                        rows={3}
+                      />
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-border/50">
+                  <CardHeader>
+                    <CardTitle>CTA Section</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium text-foreground mb-2">Title</label>
+                      <Input
+                        value={content.home.ctaSection.title}
+                        onChange={(e) => updateNestedContent('home', 'ctaSection.title', e.target.value)}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-foreground mb-2">Subtitle</label>
+                      <Textarea
+                        value={content.home.ctaSection.subtitle}
+                        onChange={(e) => updateNestedContent('home', 'ctaSection.subtitle', e.target.value)}
+                        rows={2}
+                      />
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* About Tab */}
+            <TabsContent value="about">
+              <div className="grid gap-6">
+                <Card className="border-border/50">
+                  <CardHeader>
+                    <CardTitle>About Page Content</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium text-foreground mb-2">Page Title</label>
+                      <Input
+                        value={content.about.heroTitle}
+                        onChange={(e) => updateContent('about', { heroTitle: e.target.value })}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-foreground mb-2">Page Subtitle</label>
+                      <Textarea
+                        value={content.about.heroSubtitle}
+                        onChange={(e) => updateContent('about', { heroSubtitle: e.target.value })}
+                        rows={2}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-foreground mb-2">Mission</label>
+                      <Textarea
+                        value={content.about.missionText}
+                        onChange={(e) => updateContent('about', { missionText: e.target.value })}
+                        rows={3}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-foreground mb-2">Vision</label>
+                      <Textarea
+                        value={content.about.visionText}
+                        onChange={(e) => updateContent('about', { visionText: e.target.value })}
+                        rows={3}
+                      />
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Services Tab */}
+            <TabsContent value="services">
+              <Tabs defaultValue="destinations" className="w-full">
+                <TabsList className="grid w-full grid-cols-4 mb-6 bg-muted/30 p-1 rounded-lg">
+                  <TabsTrigger value="destinations" className="text-xs md:text-sm">Destinations</TabsTrigger>
+                  <TabsTrigger value="universities" className="text-xs md:text-sm">Universities</TabsTrigger>
+                  <TabsTrigger value="programs" className="text-xs md:text-sm">Programs</TabsTrigger>
+                  <TabsTrigger value="how-it-works" className="text-xs md:text-sm">How It Works</TabsTrigger>
+                </TabsList>
+
+                {/* Destinations */}
+                <TabsContent value="destinations">
+                  <Card className="border-border/50">
+                    <CardHeader className="flex flex-row items-center justify-between">
+                      <CardTitle className="flex items-center gap-2">
+                        <MapPin className="w-5 h-5 text-primary" />
+                        Destinations
+                      </CardTitle>
+                      <Button
+                        size="sm"
+                        onClick={() => {
+                          const newDest = {
+                            id: `dest-${Date.now()}`,
+                            name: "New Country",
+                            flag: "🏳️",
+                            universities: 0,
+                            image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200",
+                            popularCourses: ["Course 1"],
+                            requirements: ["Requirement 1"],
+                            avgTuition: "$10,000/year",
+                            studyDuration: "4 years",
+                            description: "Description here",
+                          };
+                          updateContent('destinations', {
+                            destinations: [...content.destinations.destinations, newDest],
+                          });
+                        }}
+                      >
+                        <Plus className="w-4 h-4 mr-1" /> Add
+                      </Button>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      {content.destinations.destinations.map((dest, index) => (
+                        <div key={dest.id} className="p-4 rounded-xl border border-border/50 space-y-3">
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                              <span className="text-2xl">{dest.flag}</span>
+                              <span className="font-semibold text-foreground">{dest.name}</span>
+                            </div>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="text-destructive hover:text-destructive"
+                              onClick={() => {
+                                updateContent('destinations', {
+                                  destinations: content.destinations.destinations.filter((_, i) => i !== index),
+                                });
+                              }}
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </Button>
+                          </div>
+                          <div className="grid md:grid-cols-2 gap-3">
+                            <Input
+                              placeholder="Country Name"
+                              value={dest.name}
+                              onChange={(e) => {
+                                const updated = [...content.destinations.destinations];
+                                updated[index] = { ...updated[index], name: e.target.value };
+                                updateContent('destinations', { destinations: updated });
+                              }}
+                            />
+                            <Input
+                              placeholder="Flag Emoji"
+                              value={dest.flag}
+                              onChange={(e) => {
+                                const updated = [...content.destinations.destinations];
+                                updated[index] = { ...updated[index], flag: e.target.value };
+                                updateContent('destinations', { destinations: updated });
+                              }}
+                            />
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <img src={dest.image} alt={dest.name} className="w-20 h-14 object-cover rounded-lg" />
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => handleImageUpload('destinations', `destinations[${index}].image`)}
+                            >
+                              <Image className="w-4 h-4 mr-1" /> Change Image
+                            </Button>
+                          </div>
+                          <Textarea
+                            placeholder="Description"
+                            value={dest.description}
+                            onChange={(e) => {
+                              const updated = [...content.destinations.destinations];
+                              updated[index] = { ...updated[index], description: e.target.value };
+                              updateContent('destinations', { destinations: updated });
+                            }}
+                            rows={2}
+                          />
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+
+                {/* Universities */}
+                <TabsContent value="universities">
+                  <Card className="border-border/50">
+                    <CardHeader className="flex flex-row items-center justify-between">
+                      <CardTitle className="flex items-center gap-2">
+                        <Building2 className="w-5 h-5 text-primary" />
+                        Universities
+                      </CardTitle>
+                      <Button
+                        size="sm"
+                        onClick={() => {
+                          const newUni = {
+                            id: Date.now(),
+                            name: "New University",
+                            location: "City, Country",
+                            country: "Country",
+                            rating: 4.5,
+                            programs: 100,
+                            image: "https://images.unsplash.com/photo-1562774053-701939374585?w=600",
+                            featured: false,
+                          };
+                          updateContent('universities', {
+                            universities: [...content.universities.universities, newUni],
+                          });
+                        }}
+                      >
+                        <Plus className="w-4 h-4 mr-1" /> Add
+                      </Button>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      {content.universities.universities.map((uni, index) => (
+                        <div key={uni.id} className="p-4 rounded-xl border border-border/50 space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="font-semibold text-foreground">{uni.name}</span>
+                            <div className="flex items-center gap-2">
+                              {uni.featured && <Badge className="bg-gold text-gold-foreground">Featured</Badge>}
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                className="text-destructive hover:text-destructive"
+                                onClick={() => {
+                                  updateContent('universities', {
+                                    universities: content.universities.universities.filter((_, i) => i !== index),
+                                  });
+                                }}
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </Button>
+                            </div>
+                          </div>
+                          <div className="grid md:grid-cols-2 gap-3">
+                            <Input
+                              placeholder="University Name"
+                              value={uni.name}
+                              onChange={(e) => {
+                                const updated = [...content.universities.universities];
+                                updated[index] = { ...updated[index], name: e.target.value };
+                                updateContent('universities', { universities: updated });
+                              }}
+                            />
+                            <Input
+                              placeholder="Location"
+                              value={uni.location}
+                              onChange={(e) => {
+                                const updated = [...content.universities.universities];
+                                updated[index] = { ...updated[index], location: e.target.value };
+                                updateContent('universities', { universities: updated });
+                              }}
+                            />
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <img src={uni.image} alt={uni.name} className="w-20 h-14 object-cover rounded-lg" />
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => handleImageUpload('universities', `universities[${index}].image`)}
+                            >
+                              <Image className="w-4 h-4 mr-1" /> Change Image
+                            </Button>
+                          </div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+
+                {/* Programs */}
+                <TabsContent value="programs">
+                  <Card className="border-border/50">
+                    <CardHeader className="flex flex-row items-center justify-between">
+                      <CardTitle className="flex items-center gap-2">
+                        <BookOpen className="w-5 h-5 text-primary" />
+                        Programs
+                      </CardTitle>
+                      <Button
+                        size="sm"
+                        onClick={() => {
+                          const newProg = {
+                            id: Date.now(),
+                            name: "New Program",
+                            university: "University Name",
+                            duration: "4 years",
+                            type: "Undergraduate",
+                            tuition: "$20,000/year",
+                            country: "Country",
+                          };
+                          updateContent('programs', {
+                            programs: [...content.programs.programs, newProg],
+                          });
+                        }}
+                      >
+                        <Plus className="w-4 h-4 mr-1" /> Add
+                      </Button>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      {content.programs.programs.map((prog, index) => (
+                        <div key={prog.id} className="p-4 rounded-xl border border-border/50 space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="font-semibold text-foreground">{prog.name}</span>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="text-destructive hover:text-destructive"
+                              onClick={() => {
+                                updateContent('programs', {
+                                  programs: content.programs.programs.filter((_, i) => i !== index),
+                                });
+                              }}
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </Button>
+                          </div>
+                          <div className="grid md:grid-cols-2 gap-3">
+                            <Input
+                              placeholder="Program Name"
+                              value={prog.name}
+                              onChange={(e) => {
+                                const updated = [...content.programs.programs];
+                                updated[index] = { ...updated[index], name: e.target.value };
+                                updateContent('programs', { programs: updated });
+                              }}
+                            />
+                            <Input
+                              placeholder="University"
+                              value={prog.university}
+                              onChange={(e) => {
+                                const updated = [...content.programs.programs];
+                                updated[index] = { ...updated[index], university: e.target.value };
+                                updateContent('programs', { programs: updated });
+                              }}
+                            />
+                            <Input
+                              placeholder="Duration"
+                              value={prog.duration}
+                              onChange={(e) => {
+                                const updated = [...content.programs.programs];
+                                updated[index] = { ...updated[index], duration: e.target.value };
+                                updateContent('programs', { programs: updated });
+                              }}
+                            />
+                            <Input
+                              placeholder="Tuition"
+                              value={prog.tuition}
+                              onChange={(e) => {
+                                const updated = [...content.programs.programs];
+                                updated[index] = { ...updated[index], tuition: e.target.value };
+                                updateContent('programs', { programs: updated });
+                              }}
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+
+                {/* How It Works */}
+                <TabsContent value="how-it-works">
+                  <div className="grid gap-6">
+                    <Card className="border-border/50">
+                      <CardHeader>
+                        <CardTitle>Student Steps</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        {content.howItWorks.studentSteps.map((step, index) => (
+                          <div key={index} className="p-4 rounded-xl border border-border/50 space-y-3">
+                            <div className="flex items-center justify-between">
+                              <Badge variant="outline">Step {index + 1}</Badge>
+                            </div>
+                            <Input
+                              placeholder="Step Title"
+                              value={step.title}
+                              onChange={(e) => {
+                                const updated = [...content.howItWorks.studentSteps];
+                                updated[index] = { ...updated[index], title: e.target.value };
+                                updateContent('howItWorks', { studentSteps: updated });
+                              }}
+                            />
+                            <Textarea
+                              placeholder="Description"
+                              value={step.description}
+                              onChange={(e) => {
+                                const updated = [...content.howItWorks.studentSteps];
+                                updated[index] = { ...updated[index], description: e.target.value };
+                                updateContent('howItWorks', { studentSteps: updated });
+                              }}
+                              rows={2}
+                            />
+                          </div>
+                        ))}
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-border/50">
+                      <CardHeader className="flex flex-row items-center justify-between">
+                        <CardTitle>FAQs</CardTitle>
+                        <Button
+                          size="sm"
+                          onClick={() => {
+                            updateContent('howItWorks', {
+                              faqs: [...content.howItWorks.faqs, { question: "New Question?", answer: "Answer here" }],
+                            });
+                          }}
+                        >
+                          <Plus className="w-4 h-4 mr-1" /> Add FAQ
+                        </Button>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        {content.howItWorks.faqs.map((faq, index) => (
+                          <div key={index} className="p-4 rounded-xl border border-border/50 space-y-3">
+                            <div className="flex items-center justify-between">
+                              <Badge variant="outline">FAQ {index + 1}</Badge>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                className="text-destructive hover:text-destructive"
+                                onClick={() => {
+                                  updateContent('howItWorks', {
+                                    faqs: content.howItWorks.faqs.filter((_, i) => i !== index),
+                                  });
+                                }}
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </Button>
+                            </div>
+                            <Input
+                              placeholder="Question"
+                              value={faq.question}
+                              onChange={(e) => {
+                                const updated = [...content.howItWorks.faqs];
+                                updated[index] = { ...updated[index], question: e.target.value };
+                                updateContent('howItWorks', { faqs: updated });
+                              }}
+                            />
+                            <Textarea
+                              placeholder="Answer"
+                              value={faq.answer}
+                              onChange={(e) => {
+                                const updated = [...content.howItWorks.faqs];
+                                updated[index] = { ...updated[index], answer: e.target.value };
+                                updateContent('howItWorks', { faqs: updated });
+                              }}
+                              rows={2}
+                            />
+                          </div>
+                        ))}
+                      </CardContent>
+                    </Card>
                   </div>
-                </motion.div>
-              )}
-            </div>
-          </div>
+                </TabsContent>
+              </Tabs>
+            </TabsContent>
+
+            {/* Contact Tab */}
+            <TabsContent value="contact">
+              <Card className="border-border/50">
+                <CardHeader>
+                  <CardTitle>Contact Page Content</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Page Title</label>
+                    <Input
+                      value={content.contact.heroTitle}
+                      onChange={(e) => updateContent('contact', { heroTitle: e.target.value })}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Page Subtitle</label>
+                    <Textarea
+                      value={content.contact.heroSubtitle}
+                      onChange={(e) => updateContent('contact', { heroSubtitle: e.target.value })}
+                      rows={2}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Address</label>
+                    <Input
+                      value={content.contact.contactInfo.address}
+                      onChange={(e) => updateContent('contact', { 
+                        contactInfo: { ...content.contact.contactInfo, address: e.target.value } 
+                      })}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Business Hours</label>
+                    <Input
+                      value={content.contact.contactInfo.hours}
+                      onChange={(e) => updateContent('contact', { 
+                        contactInfo: { ...content.contact.contactInfo, hours: e.target.value } 
+                      })}
+                    />
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
         </div>
       </main>
     </div>
