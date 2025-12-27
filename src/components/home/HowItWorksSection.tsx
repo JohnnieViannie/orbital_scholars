@@ -42,7 +42,7 @@ export const HowItWorksSection = () => {
             How It Works
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Four simple steps to begin your international education journey with Lane Technologies.
+            Four simple steps to begin your international education journey with orbit scholars.
           </p>
         </motion.div>
 

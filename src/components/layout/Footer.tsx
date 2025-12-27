@@ -1,52 +1,77 @@
 import { Link } from "react-router-dom";
-import { GraduationCap, Mail, Phone, MapPin, Facebook, Twitter, Linkedin, Instagram } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import {
+  GraduationCap,
+  Mail,
+  Phone,
+  MapPin,
+  Facebook,
+  Twitter,
+  Linkedin,
+  Instagram,
+} from "lucide-react";
 
 const footerLinks = {
   platform: [
     { name: "Home", path: "/" },
     { name: "About Us", path: "/about" },
-    { name: "How It Works", path: "/how-it-works" },
+    { name: "Services", path: "/services" },
     { name: "Contact", path: "/contact" },
   ],
-  destinations: [
-    { name: "United Kingdom", path: "/destinations#uk" },
-    { name: "United States", path: "/destinations#usa" },
-    { name: "China", path: "/destinations#china" },
-    { name: "All Destinations", path: "/destinations" },
+  explore: [
+    { name: "Destinations", section: "destinations" },
+    { name: "Universities", section: "universities" },
+    { name: "Programs", section: "programs" },
+    { name: "How It Works", section: "how-it-works" },
   ],
   resources: [
-    { name: "Universities", path: "/universities" },
-    { name: "Programs", path: "/programs" },
-    { name: "Student Guide", path: "/how-it-works" },
-    { name: "Institution Portal", path: "/dashboard" },
+    { name: "Student Dashboard", path: "/dashboard" },
+    { name: "Institution Portal", path: "/dashboard" }, // Adjust if different
   ],
 };
 
 export const Footer = () => {
+  const navigate = useNavigate();
+
+  const handleSectionClick = (section: string) => {
+    navigate(`/services`);
+    setTimeout(() => {
+      const element = document.querySelector(`#${section}`);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }, 300);
+  };
+
   return (
     <footer className="bg-foreground text-background">
       <div className="container mx-auto px-4 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
-          {/* Brand */}
+          {/* Brand Column */}
           <div className="lg:col-span-2">
-            <Link to="/" className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center">
-                <GraduationCap className="w-7 h-7 text-primary-foreground" />
-              </div>
+            <Link to="/" className="flex items-center gap-3 mb-6 inline-block">
+             
               <div className="flex flex-col">
-                <span className="font-bold text-xl text-background leading-tight">Lane Technologies</span>
-                <span className="text-sm text-background/60">Study Abroad Platform</span>
+               <img src = "w_logo.png" width ="250"/>
               </div>
             </Link>
             <p className="text-background/70 mb-6 max-w-sm">
               Connecting African students with world-class universities abroad. Your journey to international education starts here.
             </p>
             <div className="flex gap-4">
-              {[Facebook, Twitter, Linkedin, Instagram].map((Icon, i) => (
+              {[
+                { Icon: Facebook, label: "Facebook" },
+                { Icon: Twitter, label: "Twitter" },
+                { Icon: Linkedin, label: "LinkedIn" },
+                { Icon: Instagram, label: "Instagram" },
+              ].map(({ Icon, label }, i) => (
                 <a
                   key={i}
-                  href="#"
-                  className="w-10 h-10 rounded-lg bg-background/10 flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"
+                  href="#" // Replace with real URLs later: https://facebook.com/orbitscholars etc.
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="w-10 h-10 rounded-lg bg-background/10 flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all"
                 >
                   <Icon className="w-5 h-5" />
                 </a>
@@ -56,13 +81,13 @@ export const Footer = () => {
 
           {/* Platform Links */}
           <div>
-            <h4 className="font-bold text-lg mb-4 text-background">Platform</h4>
+            <h4 className="font-bold text-lg mb-4">Platform</h4>
             <ul className="space-y-3">
               {footerLinks.platform.map((link) => (
                 <li key={link.path}>
                   <Link
                     to={link.path}
-                    className="text-background/70 hover:text-secondary transition-colors"
+                    className="text-background/70 hover:text-secondary transition-colors block"
                   >
                     {link.name}
                   </Link>
@@ -71,49 +96,42 @@ export const Footer = () => {
             </ul>
           </div>
 
-          {/* Destinations */}
-          <div>
-            <h4 className="font-bold text-lg mb-4 text-background">Destinations</h4>
-            <ul className="space-y-3">
-              {footerLinks.destinations.map((link) => (
-                <li key={link.path}>
-                  <Link
-                    to={link.path}
-                    className="text-background/70 hover:text-secondary transition-colors"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+      
 
-          {/* Contact */}
+       
+          {/* Contact Info */}
           <div>
-            <h4 className="font-bold text-lg mb-4 text-background">Contact</h4>
+            <h4 className="font-bold text-lg mb-4">Contact</h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
-                <Mail className="w-5 h-5 text-secondary mt-0.5" />
-                <span className="text-background/70">info@lanetechnologies.com</span>
+                <Mail className="w-5 h-5 text-secondary mt-0.5 flex-shrink-0" />
+                <a
+                  href="mailto:info@lanetechnologies.com"
+                  className="text-background/70 hover:text-secondary transition-colors"
+                >
+                  info@lanetechnologies.com
+                </a>
               </li>
               <li className="flex items-start gap-3">
-                <Phone className="w-5 h-5 text-secondary mt-0.5" />
-                <span className="text-background/70">+234 800 000 0000</span>
+                <Phone className="w-5 h-5 text-secondary mt-0.5 flex-shrink-0" />
+                <a
+                  href="tel:+2348000000000"
+                  className="text-background/70 hover:text-secondary transition-colors"
+                >
+                  +256 800 000 0000
+                </a>
               </li>
-              <li className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-secondary mt-0.5" />
-                <span className="text-background/70">Lagos, Nigeria</span>
-              </li>
+          
             </ul>
           </div>
         </div>
 
-        {/* Bottom */}
-        <div className="mt-16 pt-8 border-t border-background/10 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-background/50 text-sm">
-            © {new Date().getFullYear()} Lane Technologies LTD. All rights reserved.
+        {/* Bottom Bar */}
+        <div className="mt-16 pt-8 border-t border-background/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+          <p className="text-background/50">
+            © {new Date().getFullYear()} Orbit Scholars LTD. All rights reserved.
           </p>
-          <div className="flex gap-6 text-sm">
+          <div className="flex gap-6">
             <a href="#" className="text-background/50 hover:text-secondary transition-colors">
               Privacy Policy
             </a>

@@ -1,16 +1,21 @@
 import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Send, MessageCircle, Building2 } from "lucide-react";
+import { Mail, Phone, MapPin, Send, MessageCircle, Building2, Calendar, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { useContent } from "@/contexts/ContentContext";
+import { useLocation } from "react-router-dom";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 const Contact = () => {
   const { toast } = useToast();
   const { content } = useContent();
+  const location = useLocation();
+  const section = location.pathname.split("/").pop() || "contact";
   const { heroTitle, heroSubtitle, getInTouchTitle, getInTouchText, contactInfo } = content.contact;
   
   const [formData, setFormData] = useState({
@@ -44,12 +49,159 @@ const Contact = () => {
             className="max-w-3xl mx-auto text-center"
           >
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-              Contact <span className="text-gradient">Us</span>
+              {section === "contact" ? (
+                <>Contact <span className="text-gradient">Us</span></>
+              ) : section === "advisor" ? (
+                <>Talk to an <span className="text-gradient">Advisor</span></>
+              ) : section === "agent" ? (
+                <>Agent / <span className="text-gradient">Institution</span></>
+              ) : section === "schedule" ? (
+                <>Schedule a <span className="text-gradient">Session</span></>
+              ) : (
+                <>Office / <span className="text-gradient">Contact Info</span></>
+              )}
             </h1>
-            <p className="text-xl text-muted-foreground">{heroSubtitle}</p>
+            <p className="text-xl text-muted-foreground">
+              {section === "contact" 
+                ? heroSubtitle 
+                : section === "advisor"
+                ? "Get personalized guidance from our expert advisors"
+                : section === "agent"
+                ? "Partner with us as an agent or institution"
+                : section === "schedule"
+                ? "Book a consultation session with our team"
+                : "Get in touch with us through our office, WhatsApp, or email"}
+            </p>
           </motion.div>
         </div>
       </section>
+
+      {/* Section-specific content */}
+      {section === "advisor" && (
+        <section className="py-24 bg-background">
+          <div className="container mx-auto px-4">
+            <div className="max-w-4xl mx-auto">
+              <Card className="border-border/50">
+                <CardContent className="p-8">
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
+                      <MessageSquare className="w-8 h-8 text-primary" />
+                    </div>
+                    <div>
+                      <h2 className="text-2xl font-bold text-foreground">Talk to an Advisor</h2>
+                      <p className="text-muted-foreground">Get expert guidance on your study abroad journey</p>
+                    </div>
+                  </div>
+                  <p className="text-muted-foreground mb-6">
+                    Our advisors are here to help you navigate the study abroad process. 
+                    Fill out the form below and we'll connect you with an expert advisor.
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {section === "agent" && (
+        <section className="py-24 bg-background">
+          <div className="container mx-auto px-4">
+            <div className="max-w-4xl mx-auto">
+              <Card className="border-border/50">
+                <CardContent className="p-8">
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className="w-16 h-16 rounded-2xl bg-secondary/20 flex items-center justify-center">
+                      <Building2 className="w-8 h-8 text-secondary" />
+                    </div>
+                    <div>
+                      <h2 className="text-2xl font-bold text-foreground">Agent / Institution</h2>
+                      <p className="text-muted-foreground">Partner with us to expand your reach</p>
+                    </div>
+                  </div>
+                  <p className="text-muted-foreground mb-6">
+                    Are you an education agent or institution looking to partner with us? 
+                    We'd love to hear from you. Fill out the form below to get started.
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {section === "schedule" && (
+        <section className="py-24 bg-background">
+          <div className="container mx-auto px-4">
+            <div className="max-w-4xl mx-auto">
+              <Card className="border-border/50">
+                <CardContent className="p-8">
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
+                      <Calendar className="w-8 h-8 text-primary" />
+                    </div>
+                    <div>
+                      <h2 className="text-2xl font-bold text-foreground">Schedule a Session</h2>
+                      <p className="text-muted-foreground">Book a consultation with our team</p>
+                    </div>
+                  </div>
+                  <p className="text-muted-foreground mb-6">
+                    Schedule a one-on-one session with our advisors to discuss your study abroad plans. 
+                    We'll help you find the best programs and guide you through the application process.
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {section === "office" && (
+        <section className="py-24 bg-background">
+          <div className="container mx-auto px-4">
+            <div className="max-w-4xl mx-auto">
+              <Card className="border-border/50">
+                <CardContent className="p-8">
+                  <h2 className="text-2xl font-bold text-foreground mb-6">Office Information</h2>
+                  <div className="space-y-6">
+                    <div className="flex items-start gap-4">
+                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                        <MapPin className="w-6 h-6 text-primary" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-foreground mb-1">Office Address</h4>
+                        <p className="text-muted-foreground">{contactInfo.address}</p>
+                        <p className="text-muted-foreground">{contactInfo.hours}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-4">
+                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                        <Phone className="w-6 h-6 text-primary" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-foreground mb-1">Phone / WhatsApp</h4>
+                        {contactInfo.phones.map((phone) => (
+                          <p key={phone} className="text-muted-foreground">{phone}</p>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-4">
+                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                        <Mail className="w-6 h-6 text-primary" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-foreground mb-1">Email</h4>
+                        {contactInfo.emails.map((email) => (
+                          <p key={email} className="text-muted-foreground">{email}</p>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="py-24 bg-background">
         <div className="container mx-auto px-4">

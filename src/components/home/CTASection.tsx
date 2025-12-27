@@ -44,7 +44,7 @@ export const CTASection = () => {
             <p className="text-muted-foreground mb-6">
               Discover your dream university and get expert guidance throughout your application journey.
             </p>
-            <Link to="/destinations">
+            <Link to="/services?tab=destinations">
               <Button className="w-full bg-gradient-primary hover:opacity-90 text-primary-foreground group">
                 Explore Destinations
                 <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />

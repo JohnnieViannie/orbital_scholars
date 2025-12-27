@@ -179,7 +179,7 @@ const defaultContent: SiteContent = {
     howItWorksSection: {
       badge: "Simple Process",
       title: "How It Works",
-      subtitle: "Four simple steps to begin your international education journey with Lane Technologies.",
+      subtitle: "Four simple steps to begin your international education journey with orbit scholars.",
       steps: [
         { title: "Explore Programs", description: "Browse through hundreds of universities and programs across multiple countries to find your perfect match." },
         { title: "Submit Application", description: "Complete your profile and submit your application with all required documents through our streamlined process." },
@@ -201,14 +201,14 @@ const defaultContent: SiteContent = {
     },
   },
   about: {
-    heroTitle: "About Lane Technologies",
+    heroTitle: "About orbit scholars",
     heroSubtitle: "Bridging the gap between African students and world-class international education opportunities.",
     missionTitle: "Our Mission",
     missionText: "To democratize access to international education for African students by providing a comprehensive platform that connects them with verified universities and institutions worldwide, while offering guidance throughout their educational journey.",
     visionTitle: "Our Vision",
     visionText: "To become Africa's leading study abroad platform, empowering millions of students to access quality education globally and contribute to building a more connected, educated world.",
     platformTitle: "A Two-Way Education Platform",
-    platformSubtitle: "Lane Technologies serves as a bridge connecting ambitious students with leading institutions.",
+    platformSubtitle: "orbit scholars serves as a bridge connecting ambitious students with leading institutions.",
     studentFeatures: [
       "Discover universities and programs worldwide",
       "Submit applications seamlessly",
@@ -345,8 +345,8 @@ const defaultContent: SiteContent = {
     getInTouchText: "Whether you're a student looking for guidance or an institution wanting to partner, we're here to help.",
     contactInfo: {
       emails: ["info@lanetechnologies.com", "support@lanetechnologies.com"],
-      phones: ["+234 800 000 0000", "+234 900 000 0000"],
-      address: "Lagos, Nigeria",
+      phones: ["+256 800 000 0000", "+256 900 000 0000"],
+      address: "Kampla, Uganda",
       hours: "Monday - Friday, 9AM - 5PM",
     },
   },

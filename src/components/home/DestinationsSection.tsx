@@ -106,13 +106,7 @@ export const DestinationsSection = () => {
           transition={{ duration: 0.5, delay: 0.4 }}
           className="text-center mt-12"
         >
-          <Link
-            to="/destinations"
-            className="inline-flex items-center gap-2 text-primary font-medium hover:gap-3 transition-all"
-          >
-            View All Destinations
-            <ArrowRight className="w-5 h-5" />
-          </Link>
+         
         </motion.div>
       </div>
     </section>

@@ -10,7 +10,7 @@ const universities = [
     location: "Oxford, UK",
     rating: 4.9,
     programs: 350,
-    image: "https://images.unsplash.com/photo-1580491934455-4e1fe4e3f7ce?w=600&auto=format&fit=crop",
+    image: "img_5.png",
     featured: true,
   },
   {
@@ -28,7 +28,7 @@ const universities = [
     location: "Beijing, China",
     rating: 4.8,
     programs: 280,
-    image: "https://images.unsplash.com/photo-1583949475909-1cd7f4aa3d05?w=600&auto=format&fit=crop",
+    image: "img_6.png",
     featured: false,
   },
   {
@@ -61,7 +61,7 @@ export const FeaturedUniversities = () => {
               Featured Universities
             </h2>
           </div>
-          <Link to="/universities">
+          <Link to="/services?tab=universities">
             <Button variant="outline" className="group">
               View All Universities
               <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
