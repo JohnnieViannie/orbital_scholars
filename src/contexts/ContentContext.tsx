@@ -56,6 +56,13 @@ export interface FAQItem {
 export interface ValueItem {
   title: string;
   description: string;
+  icon?: string;
+}
+
+export interface CoreProgramItem {
+  title: string;
+  description: string;
+  icon: string;
 }
 
 export interface ContactInfo {
@@ -68,15 +75,21 @@ export interface ContactInfo {
 export interface AboutContent {
   heroTitle: string;
   heroSubtitle: string;
+  whoWeAre: string;
   missionTitle: string;
   missionText: string;
   visionTitle: string;
   visionText: string;
-  platformTitle: string;
-  platformSubtitle: string;
-  studentFeatures: string[];
-  institutionFeatures: string[];
+  ourStory: string;
+  ourApproach: string;
+  corePrograms: CoreProgramItem[];
+  ourImpact: string;
+  impactPoints: string[];
   values: ValueItem[];
+  whyWeExist: string;
+  commitment: string;
+  ctaTitle: string;
+  ctaText: string;
 }
 
 export interface HomeContent {
@@ -201,32 +214,42 @@ const defaultContent: SiteContent = {
     },
   },
   about: {
-    heroTitle: "About Lane Technologies",
-    heroSubtitle: "Bridging the gap between African students and world-class international education opportunities.",
+    heroTitle: "About Orbit Scholars",
+    heroSubtitle: "A pan-African education and mentorship organisation dedicated to connecting talented students to world-class global opportunities.",
+    whoWeAre: "Orbit Scholars is a pan-African education and mentorship organisation dedicated to connecting talented students to world-class global opportunities. We support learners through personalised guidance, ethical admissions support, and long-term mentorship that empowers them to rise academically, professionally, and socially.",
     missionTitle: "Our Mission",
-    missionText: "To democratize access to international education for African students by providing a comprehensive platform that connects them with verified universities and institutions worldwide, while offering guidance throughout their educational journey.",
+    missionText: "To empower African students with the knowledge, mentorship, and global pathways they need to access world-class education and become leaders who transform their communities.",
     visionTitle: "Our Vision",
-    visionText: "To become Africa's leading study abroad platform, empowering millions of students to access quality education globally and contribute to building a more connected, educated world.",
-    platformTitle: "A Two-Way Education Platform",
-    platformSubtitle: "Lane Technologies serves as a bridge connecting ambitious students with leading institutions.",
-    studentFeatures: [
-      "Discover universities and programs worldwide",
-      "Submit applications seamlessly",
-      "Receive personalized guidance",
-      "Track application progress",
+    visionText: "A continent where every young person — regardless of background — can access global education, unlock their potential, and return to drive sustainable development in their home countries.",
+    ourStory: "Orbit Scholars was founded to solve a real challenge: thousands of bright African students have the talent and ambition to study abroad, but lack the mentorship, information, and support needed to navigate the process. Seeing this gap, we created a mentorship-driven, ethical, and student-centered platform that guides learners from career discovery to global education to meaningful contribution back home.",
+    ourApproach: "We combine personalised mentorship, transparent guidance, and strong global partnerships to support students at every stage of their journey. Our model includes career discovery, admissions and scholarship support, visa and travel assistance, ongoing mentorship during studies, and post-study reintegration through internships and career pathways. We walk with each student from the moment they dream of studying abroad to the moment they return as skilled, confident contributors to their communities.",
+    corePrograms: [
+      { title: "Career Guidance, Counselling & Mentorship", description: "Personalised career discovery and ongoing mentorship to help students identify and pursue their goals.", icon: "Lightbulb" },
+      { title: "University Admissions & Scholarship Support", description: "Expert guidance through the admissions process with scholarship and fellowship opportunities.", icon: "GraduationCap" },
+      { title: "Visa Processing & Travel Assistance", description: "Complete support for visa applications and travel preparation.", icon: "Plane" },
+      { title: "Student Support Throughout Studies", description: "Ongoing mentorship and support while students are studying abroad.", icon: "UserCheck" },
+      { title: "International Student Study Loans", description: "Access to study loans without collateral for qualified students.", icon: "Banknote" },
+      { title: "Internship Placement & Post-Study Reintegration", description: "Career pathways and internship opportunities to help students contribute back home.", icon: "Briefcase" },
     ],
-    institutionFeatures: [
-      "Access a pool of qualified students",
-      "Showcase programs and facilities",
-      "Receive verified student inquiries",
-      "Manage recruitment efficiently",
+    ourImpact: "Orbit Scholars has supported thousands of students across Africa in accessing world-class education. Our growing network of alumni continues to inspire and uplift communities across the continent.",
+    impactPoints: [
+      "Successful admissions to top universities worldwide",
+      "Scholarship and fellowship awards for high-achieving students",
+      "Strong mentorship outcomes and academic success abroad",
+      "Students returning home to contribute to national development",
     ],
     values: [
-      { title: "Student-First", description: "Every decision we make puts students' interests at the forefront." },
-      { title: "Trust & Transparency", description: "We build relationships through honest communication and verified information." },
-      { title: "Global Perspective", description: "We connect diverse cultures and create opportunities across borders." },
-      { title: "Excellence", description: "We partner only with accredited, quality institutions worldwide." },
+      { title: "Integrity", description: "We operate with honesty, transparency, and accountability.", icon: "Shield" },
+      { title: "Excellence", description: "We strive for the highest standards in all we do.", icon: "Award" },
+      { title: "Mentorship", description: "We believe in guiding students with care, empathy, and expertise.", icon: "Heart" },
+      { title: "Equity", description: "We ensure opportunities are accessible to all students, regardless of background.", icon: "Scale" },
+      { title: "Community", description: "We build networks that uplift students and strengthen nations.", icon: "Users" },
+      { title: "Impact", description: "We focus on long-term transformation, not just admissions.", icon: "TrendingUp" },
     ],
+    whyWeExist: "Many African students have the talent and ambition to study abroad, but face barriers such as limited information, lack of mentorship, financial constraints, and predatory agencies. Orbit Scholars was created to bridge this gap. We provide ethical, student-centered support that helps learners navigate complex processes, access global opportunities, and return home equipped to drive development. We exist to ensure that no capable student is left behind due to lack of guidance or opportunity.",
+    commitment: "Orbit Scholars is built on trust, transparency, and genuine care for every learner. We are committed to providing ethical guidance, accurate information, and personalized support at every stage of the journey. We walk with students from the moment they begin exploring career paths to the day they return home after their studies. For parents, we offer reassurance, clear communication, and a reliable partner who prioritizes student safety, wellbeing, and long-term success. Our promise is simple: we treat every student as if they were our own.",
+    ctaTitle: "Join Us in Shaping a New Generation of African Leaders",
+    ctaText: "Whether you are a student seeking global opportunities, a parent looking for trusted guidance, or a partner interested in supporting youth empowerment, Orbit Scholars is here to walk the journey with you.",
   },
   destinations: {
     heroTitle: "Study Destinations",
