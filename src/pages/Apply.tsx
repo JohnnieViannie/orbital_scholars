@@ -24,7 +24,7 @@ const Apply = () => {
             <p className="text-xl text-muted-foreground mb-8">
               Take the first step towards your international education journey today.
             </p>
-            <Link to="/contact">
+            <Link to="/application-form">
               <Button size="lg" className="bg-gradient-primary text-primary-foreground shadow-glow px-8">
                 Get Started
                 <ArrowRight className="w-4 h-4 ml-2" />
@@ -93,13 +93,13 @@ const Apply = () => {
                   ))}
                 </div>
                 <div className="mt-8 flex flex-col sm:flex-row gap-4">
-                  <Link to="/contact" className="flex-1">
+                  <Link to="/application-form" className="flex-1">
                     <Button className="w-full bg-gradient-primary text-primary-foreground">
                       Contact an Advisor
                       <ArrowRight className="w-4 h-4 ml-2" />
                     </Button>
                   </Link>
-                  <Link to="/programs" className="flex-1">
+                  <Link to="/programs/academic-programs" className="flex-1">
                     <Button variant="outline" className="w-full">
                       Browse Programs
                     </Button>

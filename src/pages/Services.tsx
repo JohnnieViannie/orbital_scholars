@@ -418,7 +418,7 @@ const Services = () => {
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </Link>
-              <Link to="/programs">
+              <Link to="/programs/academic-programs">
                 <Button size="lg" variant="outline" className="px-8">
                   Browse All Programs
                 </Button>

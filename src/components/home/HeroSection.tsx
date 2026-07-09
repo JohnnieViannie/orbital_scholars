@@ -55,9 +55,8 @@ export const HeroSection = () => {
             </div>
 
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight">
-              {hero.title}
-              <span className="text-gradient block">{hero.titleHighlight}</span>
-              Education Journey
+              {hero.title}{" "}
+              <span className="text-gradient">{hero.titleHighlight}</span>
             </h1>
 
             <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-xl mx-auto lg:mx-0">
@@ -65,18 +64,18 @@ export const HeroSection = () => {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <Link to="/services?tab=destinations">
+              <Link to="/apply">
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Button size="lg" className="bg-gradient-primary hover:opacity-90 text-primary-foreground shadow-glow group w-full sm:w-auto">
-                    Explore Destinations
+                    Start Your Journey
                     <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                   </Button>
                 </motion.div>
               </Link>
-              <Link to="/services?tab=how-it-works">
+              <Link to="/partners">
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Button size="lg" variant="outline" className="w-full sm:w-auto border-primary/30 hover:bg-primary/5">
-                    How It Works
+                    Partner With Us
                   </Button>
                 </motion.div>
               </Link>

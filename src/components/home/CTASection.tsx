@@ -1,76 +1,90 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { ArrowRight, Building2, GraduationCap } from "lucide-react";
 
 export const CTASection = () => {
   return (
-    <section className="py-24 bg-foreground relative overflow-hidden">
-      {/* Background decorations */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-0 left-1/4 w-96 h-96 rounded-full bg-primary/10 blur-3xl" />
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-secondary/10 blur-3xl" />
+    <section className="relative py-28 bg-foreground overflow-hidden">
+      {/* Subtle ambient shapes (flat, no gradients) */}
+      <div className="absolute inset-0">
+        <div className="absolute top-[-140px] left-1/3 w-[420px] h-[420px] rounded-full bg-primary/20 blur-3xl" />
+        <div className="absolute bottom-[-140px] right-1/3 w-[420px] h-[420px] rounded-full " />
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
+        {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          transition={{ duration: 0.6 }}
+          className="text-center mb-20 max-w-3xl mx-auto"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-background mb-4">
-            Ready to Start Your Journey?
+          <h2 className="text-4xl md:text-5xl font-bold text-background mb-6">
+            Ready to take the next step?
           </h2>
-          <p className="text-lg text-background/70 max-w-2xl mx-auto">
-            Whether you're a student seeking opportunities or an institution looking to recruit, we're here to help.
+          <p className="text-lg text-background/70">
+            Orbit helps students and institutions move forward with clarity,
+            trust, and global reach.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {/* Student CTA */}
+        {/* CTA Cards */}
+        <div className="grid md:grid-cols-2 gap-10 max-w-5xl mx-auto">
+          {/* Students */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 32 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="bg-card rounded-3xl p-8 shadow-2xl"
+            transition={{ duration: 0.5 }}
+            className="bg-card rounded-3xl p-10 border border-border/70 hover:border-primary/60 transition"
           >
-            <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-6">
-              <GraduationCap className="w-8 h-8 text-primary" />
-            </div>
-            <h3 className="text-2xl font-bold text-foreground mb-3">For Students</h3>
-            <p className="text-muted-foreground mb-6">
-              Discover your dream university and get expert guidance throughout your application journey.
+            <p className="text-sm font-semibold text-primary mb-3">
+              For Students
             </p>
-            <Link to="/services?tab=destinations">
-              <Button className="w-full bg-gradient-primary hover:opacity-90 text-primary-foreground group">
-                Explore Destinations
-                <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <h3 className="text-2xl font-bold text-foreground mb-4">
+              Study abroad with confidence
+            </h3>
+            <p className="text-muted-foreground mb-8 leading-relaxed">
+              Access personalised guidance, verified programs, and structured
+              support throughout your international education journey.
+            </p>
+
+            <Link to="/application-form">
+              <Button
+                variant="default"
+                className="w-full py-6 text-base font-semibold"
+              > 
+              Explore programs
               </Button>
             </Link>
           </motion.div>
 
-          {/* Institution CTA */}
+          {/* Institutions */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 32 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="bg-card rounded-3xl p-8 shadow-2xl"
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="bg-card rounded-3xl p-10 border border-border/70 hover:border-secondary/60 transition"
           >
-            <div className="w-16 h-16 rounded-2xl bg-secondary/20 flex items-center justify-center mb-6">
-              <Building2 className="w-8 h-8 text-secondary" />
-            </div>
-            <h3 className="text-2xl font-bold text-foreground mb-3">For Institutions</h3>
-            <p className="text-muted-foreground mb-6">
-              Connect with talented African students and expand your international student body.
+            <p className="text-sm font-semibold text-secondary mb-3">
+              For Institutions
             </p>
-            <Link to="/contact">
-              <Button className="w-full bg-gradient-gold hover:opacity-90 text-secondary-foreground group">
-                Partner With Us
-                <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <h3 className="text-2xl font-bold text-foreground mb-4">
+              Reach Africa’s next generation
+            </h3>
+            <p className="text-muted-foreground mb-8 leading-relaxed">
+              Partner with Orbit to connect with motivated African students
+              seeking world-class education opportunities.
+            </p>
+
+            <Link to="/application-form">
+              <Button
+                variant="secondary"
+                className="w-full py-6 text-base font-semibold"
+              >
+                Partner with us
               </Button>
             </Link>
           </motion.div>

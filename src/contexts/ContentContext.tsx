@@ -41,6 +41,8 @@ export interface ProgramItem {
   type: string;
   tuition: string;
   country: string;
+  scholarship?: boolean;
+  description?: string;
 }
 
 export interface StepItem {
@@ -56,11 +58,26 @@ export interface FAQItem {
 export interface ValueItem {
   title: string;
   description: string;
+  icon?: string;
+}
+
+export interface CoreProgramItem {
+  title: string;
+  description: string;
+  icon: string;
+}
+
+export interface LeadershipItem {
+  name: string;
+  role: string;
+  bio: string;
+  image?: string;
 }
 
 export interface ContactInfo {
   emails: string[];
   phones: string[];
+  whatsapp?: string[];
   address: string;
   hours: string;
 }
@@ -68,15 +85,22 @@ export interface ContactInfo {
 export interface AboutContent {
   heroTitle: string;
   heroSubtitle: string;
+  whoWeAre: string;
   missionTitle: string;
   missionText: string;
   visionTitle: string;
   visionText: string;
-  platformTitle: string;
-  platformSubtitle: string;
-  studentFeatures: string[];
-  institutionFeatures: string[];
+  ourStory: string;
+  ourApproach: string;
+  corePrograms: CoreProgramItem[];
+  ourImpact: string;
+  impactPoints: string[];
   values: ValueItem[];
+  whyWeExist: string;
+  commitment: string;
+  ctaTitle: string;
+  ctaText: string;
+  leadership: LeadershipItem[];
 }
 
 export interface HomeContent {
@@ -124,6 +148,29 @@ export interface ProgramsPageContent {
   programs: ProgramItem[];
 }
 
+export interface ProgramField {
+  id: number;
+  name: string;
+  description: string;
+  programs: string;
+}
+
+export interface ProgramCategory {
+  id: number;
+  name: string;
+  icon: string;
+  description: string;
+  fields: ProgramField[];
+}
+
+// Extend ProgramsPageContent to optionally include categories used by the UI content
+export interface ProgramsPageContent {
+  heroTitle: string;
+  heroSubtitle: string;
+  programs: ProgramItem[];
+  programCategories?: ProgramCategory[];
+}
+
 export interface HowItWorksPageContent {
   heroTitle: string;
   heroSubtitle: string;
@@ -138,12 +185,34 @@ export interface HowItWorksPageContent {
   faqs: FAQItem[];
 }
 
+export interface AdvisorService {
+  id: string;
+  title: string;
+  description: string;
+  priceUGX: number;
+  priceUSD: number;
+  duration?: string;
+  features?: string[];
+}
+
+export interface StudyGuide {
+  id: string;
+  title: string;
+  description: string;
+  content: string;
+}
+
 export interface ContactPageContent {
   heroTitle: string;
   heroSubtitle: string;
   getInTouchTitle: string;
   getInTouchText: string;
   contactInfo: ContactInfo;
+  advisorServices?: AdvisorService[];
+}
+
+export interface ResourcesPageContent {
+  guides?: StudyGuide[];
 }
 
 export interface SiteContent {
@@ -154,21 +223,22 @@ export interface SiteContent {
   programs: ProgramsPageContent;
   howItWorks: HowItWorksPageContent;
   contact: ContactPageContent;
+  resources: ResourcesPageContent;
 }
 
 // Default content
 const defaultContent: SiteContent = {
   home: {
     hero: {
-      badge: "Your Gateway to Global Education",
+      badge: "Where African Talent Meets Global Opportunity",
       title: "Unlock Your",
-      titleHighlight: "International",
-      subtitle: "Connecting ambitious African students with prestigious universities in the UK, USA, China, and beyond. Your dream education is just a click away.",
+      titleHighlight: "Global Future",
+      subtitle: "Africa's brightest students deserve access to the world's best universities. Orbit Scholars guides you from aspiration to admission — with mentorship, integrity, and a proven track record of success.",
       stats: [
-        { value: "500+", label: "Universities" },
-        { value: "50+", label: "Countries" },
-        { value: "10,000+", label: "Students" },
+        { value: "100+", label: "Students Supported" },
+        { value: "50+", label: "Global Universities" },
         { value: "95%", label: "Success Rate" },
+        { value: "10+", label: "Countries" },
       ],
     },
     destinationsSection: {
@@ -179,12 +249,12 @@ const defaultContent: SiteContent = {
     howItWorksSection: {
       badge: "Simple Process",
       title: "How It Works",
-      subtitle: "Four simple steps to begin your international education journey with orbit scholars.",
+      subtitle: "Four simple steps to begin your international education journey with Orbit Scholars.",
       steps: [
-        { title: "Explore Programs", description: "Browse through hundreds of universities and programs across multiple countries to find your perfect match." },
-        { title: "Submit Application", description: "Complete your profile and submit your application with all required documents through our streamlined process." },
-        { title: "Get Guidance", description: "Receive personalized support from our advisors and direct communication with institutions." },
-        { title: "Start Your Journey", description: "Get your acceptance letter, prepare your visa, and embark on your international education adventure." },
+        { title: "Explore Programs", description: "Discover opportunities that match your goals." },
+        { title: "Apply With Confidence", description: "Get expert guidance at every step." },
+        { title: "Receive Mentorship", description: "From test prep to visa support, we guide you every step of the way." },
+        { title: "Begin Your Global Journey", description: "Join a community of African scholars shaping the future." },
       ],
     },
     universitiesSection: {
@@ -195,37 +265,80 @@ const defaultContent: SiteContent = {
       title: "Ready to Start Your Journey?",
       subtitle: "Whether you're a student seeking opportunities or an institution looking to recruit, we're here to help.",
       studentTitle: "For Students",
-      studentText: "Discover your dream university and get expert guidance throughout your application journey.",
+      studentText: "Start your journey with personalized mentorship and ethical guidance.",
       institutionTitle: "For Institutions",
-      institutionText: "Connect with talented African students and expand your international student body.",
+      institutionText: "Partner with Orbit Scholars to recruit exceptional African talent with integrity, transparency, and long-term support.",
     },
   },
   about: {
-    heroTitle: "About orbit scholars",
-    heroSubtitle: "Bridging the gap between African students and world-class international education opportunities.",
+    heroTitle: "About Orbit Scholars",
+    heroSubtitle: "The African Student. The Global Future. A pan-African education and mentorship ecosystem built to unlock global opportunities for young people across the continent.",
+    whoWeAre: "Orbit Scholars is a pan-African education and mentorship ecosystem built to unlock global opportunities for young people across the continent. We exist for the student who dreams boldly, works relentlessly, and deserves a pathway to world-class education — regardless of background, geography, or financial barriers. We are not an agency. We are a movement. Orbit Scholars connects African students to universities worldwide through a model that blends personalised mentorship, ethical guidance, and data-driven matching. We believe African talent is not scarce; opportunity is. Orbit Scholars is building the bridge.",
     missionTitle: "Our Mission",
-    missionText: "To democratize access to international education for African students by providing a comprehensive platform that connects them with verified universities and institutions worldwide, while offering guidance throughout their educational journey.",
+    missionText: "To empower African students with the knowledge, mentorship, and global pathways they need to access world-class education and become leaders who transform their communities.",
     visionTitle: "Our Vision",
-    visionText: "To become Africa's leading study abroad platform, empowering millions of students to access quality education globally and contribute to building a more connected, educated world.",
-    platformTitle: "A Two-Way Education Platform",
-    platformSubtitle: "orbit scholars serves as a bridge connecting ambitious students with leading institutions.",
-    studentFeatures: [
-      "Discover universities and programs worldwide",
-      "Submit applications seamlessly",
-      "Receive personalized guidance",
-      "Track application progress",
+    visionText: "A continent where every young person — regardless of background — can access global education, unlock their potential, and return to drive sustainable development in their home countries.",
+    ourStory: "Orbit Scholars was founded to solve a real challenge: thousands of bright African students have the talent and ambition to study abroad, but lack the mentorship, information, and support needed to navigate the process. Seeing this gap, we created a mentorship-driven, ethical, and student-centered platform that guides learners from career discovery to global education to meaningful contribution back home.",
+    ourApproach: "Our approach is built on four core principles: Mentorship-Driven — Students receive personalized guidance from trained advisors. Ethical & Transparent — We operate with integrity, prioritizing student welfare over profit. Data-Informed — Our matching system connects students to programs aligned with their goals. Community-Centred — We build networks of scholars who support one another across borders.",
+    corePrograms: [
+      { title: "Career Guidance, Counselling & Mentorship", description: "Personalised career discovery and ongoing mentorship to help students identify and pursue their goals.", icon: "Lightbulb" },
+      { title: "University Admissions & Scholarship Support", description: "Expert guidance through the admissions process with scholarship and fellowship opportunities.", icon: "GraduationCap" },
+      { title: "Visa Processing & Travel Assistance", description: "Complete support for visa applications and travel preparation.", icon: "Plane" },
+      { title: "Student Support Throughout Studies", description: "Ongoing mentorship and support while students are studying abroad.", icon: "UserCheck" },
+      { title: "International Student Study Loans", description: "Access to study loans without collateral for qualified students.", icon: "Banknote" },
+      { title: "Internship Placement & Post-Study Reintegration", description: "Career pathways and internship opportunities to help students contribute back home.", icon: "Briefcase" },
     ],
-    institutionFeatures: [
-      "Access a pool of qualified students",
-      "Showcase programs and facilities",
-      "Receive verified student inquiries",
-      "Manage recruitment efficiently",
+    ourImpact: "Orbit Scholars has supported over 1,000 students across Africa, with alumni studying in more than 10 countries. Our students have earned scholarships, secured admissions to top universities, and returned to lead in health, technology, business, and public service.",
+    impactPoints: [
+      "100+ students supported across Africa",
+      "50+ global universities partnered",
+      "95% application success rate",
+      "Alumni in the UK, USA, Canada, China, Europe, India and Asia",
     ],
     values: [
-      { title: "Student-First", description: "Every decision we make puts students' interests at the forefront." },
-      { title: "Trust & Transparency", description: "We build relationships through honest communication and verified information." },
-      { title: "Global Perspective", description: "We connect diverse cultures and create opportunities across borders." },
-      { title: "Excellence", description: "We partner only with accredited, quality institutions worldwide." },
+      { title: "Integrity", description: "We operate with honesty, transparency, and accountability.", icon: "Shield" },
+      { title: "Excellence", description: "We strive for the highest standards in all we do.", icon: "Award" },
+      { title: "Mentorship", description: "We believe in guiding students with care, empathy, and expertise.", icon: "Heart" },
+      { title: "Equity", description: "We ensure opportunities are accessible to all students, regardless of background.", icon: "Scale" },
+      { title: "Community", description: "We build networks that uplift students and strengthen nations.", icon: "Users" },
+      { title: "Impact", description: "We focus on long-term transformation, not just admissions.", icon: "TrendingUp" },
+    ],
+    whyWeExist: "Many African students have the talent and ambition to study abroad, but face barriers such as limited information, lack of mentorship, financial constraints, and predatory agencies. Orbit Scholars was created to bridge this gap. We provide ethical, student-centered support that helps learners navigate complex processes, access global opportunities, and return home equipped to drive development. We exist to ensure that no capable student is left behind due to lack of guidance or opportunity.",
+    commitment: "Orbit Scholars is built on trust, transparency, and genuine care for every learner. We are committed to providing ethical guidance, accurate information, and personalized support at every stage of the journey. We walk with students from the moment they begin exploring career paths to the day they return home after their studies. For parents, we offer reassurance, clear communication, and a reliable partner who prioritizes student safety, wellbeing, and long-term success. Our promise is simple: we treat every student as if they were our own.",
+    ctaTitle: "Join Us in Shaping a New Generation of African Leaders",
+    ctaText: "Whether you are a student seeking global opportunities, a parent looking for trusted guidance, or a partner interested in supporting youth empowerment, Orbit Scholars is here to walk the journey with you.",
+    leadership: [
+      {
+        name: "Isiko Isaac",
+        role: "Founder & director of students success and mentorship",
+        bio: "Isaac Isiko is a visionary education leader and global health scholar committed to expanding opportunities for African youth. As the Founder and Director of Orbit Scholars, he has built a pan-African mentorship and study-abroad ecosystem that has guided thousands of students toward world-class universities. Isaac's leadership blends strategic clarity, ethical commitment, and a deep belief in the transformative power of education. His work spans youth empowerment, global health, and capacity-building, with a track record of mentoring students into fully funded scholarships, competitive graduate programs, and impactful careers. He is currently a Graduate student at the University of British Columbia, Canada, building on a background in computer engineering and years of nonprofit leadership across Uganda, India, and Canada. He oversees all mentorship programs, ensuring students receive personalised guidance and high-quality support throughout their academic journey.",
+        image: "/img_13.png",
+      },
+      {
+        name: "Mirembe Christine Sabano",
+        role: "Chief Operating Officer (COO) and Director of Finance & Compliance",
+        bio: "She oversees daily operations and ensures smooth, efficient delivery of all Orbit Scholars programs. They coordinate teams, strengthen internal systems, and maintain operational excellence across the organisation. She also manages financial planning, transparency, and compliance, ensuring responsible stewardship of resources and donor accountability.",
+        image: "/img_10.png",
+      },
+      {
+        name: "Mwesigye Mark",
+        role: "Director of Global Admissions & University Partnerships",
+        bio: "Mark leads international partnerships and admissions strategy, connecting Orbit Scholars with top universities and scholarship bodies worldwide.",
+        image: "/img_7.png",
+      },
+      {
+        name: "Daniel Kiprotich Bett",
+        role: "Director of Communications & Public Relations",
+        bio: "Daniel shapes the organisation's public image through strategic storytelling, media engagement, and brand communication.",
+        image: "/img_11.png",
+      },
+      {
+        name: "Kaweesi Abdulrahim Mukisa",
+        role: "Director of Development & Fundraising",
+        bio: "He leads fundraising efforts, donor relations, and grant development to support Orbit Scholars' growth and long-term sustainability.",
+        image: "/img_12.png",
+      },
+     
     ],
   },
   destinations: {
@@ -296,19 +409,191 @@ const defaultContent: SiteContent = {
       { id: 8, name: "University of Cambridge", location: "Cambridge, UK", country: "UK", rating: 4.9, programs: 340, image: "https://images.unsplash.com/photo-1560969184-10fe8719e047?w=600", featured: true },
     ],
   },
+  // In your ContentContext or content data file
   programs: {
-    heroTitle: "Academic Programs",
-    heroSubtitle: "Browse through undergraduate, postgraduate, and short courses from top universities.",
-    programs: [
-      { id: 1, name: "Bachelor of Computer Science", university: "MIT", duration: "4 years", type: "Undergraduate", tuition: "$55,000/year", country: "USA" },
-      { id: 2, name: "MBA - Business Administration", university: "Harvard University", duration: "2 years", type: "Postgraduate", tuition: "$75,000/year", country: "USA" },
-      { id: 3, name: "Master of Engineering", university: "University of Oxford", duration: "1 year", type: "Postgraduate", tuition: "£35,000/year", country: "UK" },
-      { id: 4, name: "Bachelor of Medicine (MBBS)", university: "Imperial College London", duration: "6 years", type: "Undergraduate", tuition: "£45,000/year", country: "UK" },
-      { id: 5, name: "Master of Data Science", university: "University of Toronto", duration: "2 years", type: "Postgraduate", tuition: "$30,000/year", country: "Canada" },
-      { id: 6, name: "Bachelor of International Business", university: "Tsinghua University", duration: "4 years", type: "Undergraduate", tuition: "$8,000/year", country: "China" },
-      { id: 7, name: "PhD in Artificial Intelligence", university: "University of Cambridge", duration: "3-4 years", type: "Doctorate", tuition: "£25,000/year", country: "UK" },
-      { id: 8, name: "Master of Public Health", university: "Peking University", duration: "2 years", type: "Postgraduate", tuition: "$6,000/year", country: "China" },
-    ],
+    heroTitle: "Explore Academic Programs Across All Levels",
+    heroSubtitle: "Unlock opportunities to study Diploma, Bachelor's, Master's, and PhD programs through Orbit Scholars' global partner universities. With scholarships of up to 80%, students can pursue world-class education in diverse fields.",
+    programs: [],
+    programCategories: [
+      {
+        id: 1,
+        name: "Medical, Health & Life Sciences",
+        icon: "health", // You can map this to actual icons
+        description: "Comprehensive programs in healthcare and life sciences",
+        fields: [
+          {
+            id: 1,
+            name: "Pharmacy",
+            description: "Begin your journey in pharmaceutical sciences with programs designed to prepare future pharmacists, researchers, and innovators.",
+            programs: "D.Pharm, B.Pharm, M.Pharm, PhD in Pharmaceutical Sciences"
+          },
+          {
+            id: 2,
+            name: "Nursing & Physiotherapy",
+            description: "Develop clinical excellence and compassionate care through internationally recognized programs.",
+            programs: "BSc Nursing, Post Basic BSc Nursing, Bachelor of Physiotherapy, MSc Nursing, MSc Physiotherapy, PhD"
+          },
+          {
+            id: 3,
+            name: "Paramedical & Allied Health Sciences",
+            description: "Train in high-demand medical support fields that power modern healthcare systems.",
+            programs: "BSc & Diploma in Anaesthesia, Cardiology, Radiography, Neurology, Optometry, Emergency Medicine, Molecular Medicine, and more. Advanced: MSc & PhD options available in select fields"
+          },
+          {
+            id: 4,
+            name: "Public Health & Community Medicine",
+            description: "Shape healthier communities through research, policy, and leadership.",
+            programs: "BSc Public Health, BSc Community Health, Master of Public Health (MPH), MSc Epidemiology, PhD in Public Health"
+          }
+        ]
+      },
+      {
+        id: 2,
+        name: "Engineering & Technology",
+        icon: "engineering",
+        description: "Build the future through cutting-edge engineering and technology programs.",
+        fields: [
+          {
+            id: 5,
+            name: "Engineering Disciplines",
+            description: "Comprehensive engineering education across multiple specializations.",
+            programs: "Undergraduate & Diploma: Aeronautical, Civil, Mechanical, Chemical, Petroleum, Robotics, Mechatronics, Food Technology, IT, CSE (AI/ML, Big Data, Blockchain)"
+          },
+          {
+            id: 6,
+            name: "Advanced Engineering",
+            description: "Postgraduate and doctoral programs in specialized engineering fields.",
+            programs: "Postgraduate: M.Tech in major branches, MSc Data Science, MSc AI, MSc Robotics. Doctoral: PhD in Engineering, Computer Science, Biotechnology"
+          }
+        ]
+      },
+      {
+        id: 3,
+        name: "Business & Management",
+        icon: "business",
+        description: "Develop leadership, strategy, and entrepreneurial skills for the global marketplace.",
+        fields: [
+          {
+            id: 7,
+            name: "Undergraduate Business",
+            description: "Foundation programs in business administration and management.",
+            programs: "BBA, BBA (Honors), Integrated Diploma + BBA, BBA in Aviation & Hospitality"
+          },
+          {
+            id: 8,
+            name: "Postgraduate Management",
+            description: "Advanced management education with various specializations.",
+            programs: "MBA (Finance, Marketing, HR, Digital Marketing, Agribusiness, International Business, Entrepreneurship)"
+          },
+          {
+            id: 9,
+            name: "Doctoral Programs",
+            description: "Research-focused doctoral programs in management and economics.",
+            programs: "PhD in Management, Economics, Finance"
+          }
+        ]
+      },
+      {
+        id: 4,
+        name: "Computing & Information Technology",
+        icon: "computing",
+        description: "Prepare for the digital future with programs in computing, software, and data.",
+        fields: [
+          {
+            id: 10,
+            name: "Undergraduate Computing",
+            description: "Foundation programs in computer science and information technology.",
+            programs: "Diploma in Computer Engineering, BCA, BSc IT"
+          },
+          {
+            id: 11,
+            name: "Postgraduate Specializations",
+            description: "Advanced programs in specialized computing fields.",
+            programs: "MSc Computer Science, MSc Cybersecurity, MSc Software Engineering, MSc Data Analytics"
+          },
+          {
+            id: 12,
+            name: "Doctoral Research",
+            description: "Research-focused doctoral programs in computing.",
+            programs: "PhD in Computer Science, Information Systems"
+          }
+        ]
+      },
+      {
+        id: 5,
+        name: "Hotel, Tourism & Hospitality",
+        icon: "hospitality",
+        description: "Enter the world of global hospitality, tourism, and service excellence.",
+        fields: [
+          {
+            id: 13,
+            name: "Hospitality Management",
+            description: "Programs focused on hotel management and tourism.",
+            programs: "Diploma in Hotel Management, Bachelor in Hotel Management, BSc Tourism & Travel"
+          },
+          {
+            id: 14,
+            name: "Advanced Hospitality",
+            description: "Postgraduate and doctoral programs in hospitality management.",
+            programs: "MSc Hospitality Management, MBA Tourism & Hospitality, PhD in Hospitality"
+          }
+        ]
+      },
+      {
+        id: 6,
+        name: "Applied & Pure Sciences",
+        icon: "science",
+        description: "Explore scientific discovery and research across multiple disciplines.",
+        fields: [
+          {
+            id: 15,
+            name: "Undergraduate Sciences",
+            description: "Foundation programs in various scientific disciplines.",
+            programs: "BSc Biochemistry, Biotechnology, Environmental Science, Genetics, Agriculture, Microbiology, Nutrition"
+          },
+          {
+            id: 16,
+            name: "Postgraduate Sciences",
+            description: "Advanced scientific education and research.",
+            programs: "MSc in all major science fields. Doctoral: PhD in Biological Sciences, Agriculture, Environmental Science"
+          }
+        ]
+      },
+      {
+        id: 7,
+        name: "Arts, Humanities & Social Sciences",
+        icon: "arts",
+        description: "Develop critical thinking, creativity, and global awareness.",
+        fields: [
+          {
+            id: 17,
+            name: "Performing Arts",
+            description: "Programs in creative and performing arts.",
+            programs: "Performing Arts (Dance, Drama, Music)"
+          },
+          {
+            id: 18,
+            name: "Humanities & Social Sciences",
+            description: "Programs in social sciences, psychology, and communication.",
+            programs: "BA in Psychology, Sociology, Political Science, Journalism, Social Work. Postgraduate: MA in Psychology, Sociology, Political Science, Journalism, MSW. Doctoral: PhD in Social Sciences, Media & Communication"
+          }
+        ]
+      },
+      {
+        id: 8,
+        name: "Law",
+        icon: "law",
+        description: "Build a strong foundation in legal studies and justice systems.",
+        fields: [
+          {
+            id: 19,
+            name: "Legal Education",
+            description: "Comprehensive law programs at all levels.",
+            programs: "Undergraduate: LL.B, Integrated Law (BBA LL.B, B.Com LL.B, BA LL.B). Postgraduate: LL.M (Corporate Law, International Law, Criminal Law, Human Rights). Doctoral: PhD in Law"
+          }
+        ]
+      }
+    ]
   },
   howItWorks: {
     heroTitle: "How It Works",
@@ -344,11 +629,429 @@ const defaultContent: SiteContent = {
     getInTouchTitle: "Get in Touch",
     getInTouchText: "Whether you're a student looking for guidance or an institution wanting to partner, we're here to help.",
     contactInfo: {
-      emails: ["info@lanetechnologies.com", "support@lanetechnologies.com"],
-      phones: ["+256 800 000 0000", "+256 900 000 0000"],
-      address: "Kampla, Uganda",
+      emails: ["info@orbitscholars.com"],
+      phones: ["+256 775 130396", "+91 97836 28660", "+1 (236) 862-7683"],
+      whatsapp: ["+91 97836 28660", "+1 (236) 862-7683"],
+      address: "Room 3, Office Floor, Haruna Towers, Kafumbe Mukasa Road, Kampala, Uganda",
       hours: "Monday - Friday, 9AM - 5PM",
     },
+    advisorServices: [
+      {
+        id: "study-abroad-consultation",
+        title: "Study Abroad Consultation",
+        description: "Get a 1-hour session with an expert consultant to explore the best universities, scholarships, and application procedures.",
+        priceUGX: 100000,
+        priceUSD: 27,
+        duration: "1 hour",
+        features: [
+          "Personalized university recommendations",
+          "Scholarship opportunities review",
+          "Application timeline planning",
+          "Document requirements guidance",
+        ],
+      },
+      {
+        id: "scholarship-guidance",
+        title: "Scholarship Application Guidance",
+        description: "Receive personalized assistance in preparing a strong scholarship application, including motivation letters, CVs, and SOPs.",
+        priceUGX: 150000,
+        priceUSD: 40,
+        duration: "2-3 hours",
+        features: [
+          "Scholarship opportunity matching",
+          "Motivation letter writing",
+          "CV/Resume optimization",
+          "Statement of Purpose (SOP) review",
+          "Application strategy development",
+        ],
+      },
+      {
+        id: "visa-assistance",
+        title: "Visa & Passport Application Assistance",
+        description: "Expert help with visa forms, interview preparation, and appointment booking to ensure a smooth application process.",
+        priceUGX: 100000,
+        priceUSD: 27,
+        duration: "1-2 hours",
+        features: [
+          "Visa application form completion",
+          "Interview preparation",
+          "Document checklist",
+          "Appointment booking assistance",
+          "Post-application follow-up",
+        ],
+      },
+      {
+        id: "career-guidance",
+        title: "Career Guidance & Course Selection",
+        description: "Tailored advice for A-Level graduates to help them choose the best university courses and career paths.",
+        priceUGX: 80000,
+        priceUSD: 22,
+        duration: "1 hour",
+        features: [
+          "Career assessment",
+          "Course selection guidance",
+          "University program matching",
+          "Career pathway planning",
+          "Industry insights",
+        ],
+      },
+    ],
+  },
+  resources: {
+    guides: [
+      {
+        id: "application-process",
+        title: "Application Process",
+        description: "Step-by-step guide to applying for international universities",
+        content: `The application process for studying abroad can seem overwhelming, but with the right guidance, it becomes manageable. Here's a comprehensive guide:
+
+**1. Research and Planning (3-6 months before application deadline)**
+- Research universities and programs that match your interests and career goals
+- Check admission requirements, deadlines, and language proficiency tests needed
+- Review tuition fees, living costs, and available scholarships
+- Create a timeline for all application deadlines
+
+**2. Prepare Required Documents**
+- Academic transcripts (translated if necessary)
+- Language test scores (IELTS, TOEFL, etc.)
+- Letters of recommendation (usually 2-3)
+- Statement of Purpose (SOP) or Personal Statement
+- CV/Resume
+- Passport copy
+- Financial documents (bank statements, sponsorship letters)
+
+**3. Take Required Tests**
+- Register and prepare for language proficiency tests (IELTS/TOEFL)
+- Take standardized tests if required (SAT, GRE, GMAT)
+- Allow time for test results to be processed and sent to universities
+
+**4. Write Your Application Materials**
+- Craft a compelling Statement of Purpose that tells your story
+- Request recommendation letters from professors or employers who know you well
+- Update your CV to highlight relevant academic and professional experiences
+
+**5. Submit Applications**
+- Complete online application forms carefully
+- Upload all required documents
+- Pay application fees
+- Submit before deadlines
+
+**6. Follow Up**
+- Track your application status
+- Respond promptly to any requests for additional information
+- Prepare for interviews if required
+
+**7. Accept Offer and Prepare**
+- Review all offers carefully
+- Accept your preferred offer
+- Begin visa application process
+- Arrange accommodation and travel`,
+      },
+      {
+        id: "visa-requirements",
+        title: "Visa Requirements",
+        description: "Essential information about visa applications for different countries",
+        content: `Visa requirements vary by country, but here are the general steps and documents needed:
+
+**Common Visa Requirements:**
+
+**1. Valid Passport**
+- Ensure your passport is valid for at least 6 months beyond your intended stay
+- Have sufficient blank pages for visa stamps
+
+**2. Acceptance Letter**
+- Official letter of acceptance from the university
+- Proof of enrollment or admission
+
+**3. Financial Proof**
+- Bank statements showing sufficient funds (usually 6-12 months)
+- Scholarship letters if applicable
+- Sponsorship letters if someone else is funding your studies
+- Proof of tuition payment or payment plan
+
+**4. Academic Documents**
+- Educational certificates and transcripts
+- Language proficiency test results
+
+**5. Health Requirements**
+- Medical examination certificate (varies by country)
+- Health insurance coverage
+- Vaccination records
+
+**6. Additional Documents**
+- Passport-sized photographs
+- Completed visa application form
+- Visa application fee payment receipt
+- Travel itinerary
+- Accommodation confirmation
+
+**Country-Specific Notes:**
+- **UK**: Student visa (Tier 4) requires CAS (Confirmation of Acceptance for Studies)
+- **USA**: F-1 visa requires I-20 form from the university
+- **Canada**: Study permit requires acceptance letter and proof of funds
+- **Australia**: Student visa requires Confirmation of Enrolment (CoE)
+
+**Tips:**
+- Apply early (3-6 months before your program starts)
+- Be honest and accurate in all documents
+- Prepare for visa interviews if required
+- Keep copies of all submitted documents`,
+      },
+      {
+        id: "scholarship-guide",
+        title: "Scholarship Guide",
+        description: "How to find and apply for scholarships successfully",
+        content: `Scholarships can significantly reduce the financial burden of studying abroad. Here's how to maximize your chances:
+
+**Types of Scholarships:**
+
+**1. Merit-Based Scholarships**
+- Based on academic excellence
+- Usually require high GPA and test scores
+- May require essays or interviews
+
+**2. Need-Based Scholarships**
+- Based on financial need
+- Require detailed financial documentation
+- Demonstrate genuine financial hardship
+
+**3. Country-Specific Scholarships**
+- Government scholarships (e.g., Chevening, Fulbright)
+- University-specific scholarships
+- Regional scholarships
+
+**4. Subject-Specific Scholarships**
+- For specific fields of study
+- Research grants for graduate students
+- Industry-sponsored scholarships
+
+**How to Find Scholarships:**
+
+1. **University Websites**: Check each university's financial aid page
+2. **Government Programs**: Research your country's education ministry
+3. **International Organizations**: UNESCO, Commonwealth, etc.
+4. **Scholarship Databases**: Use online platforms and search engines
+5. **Embassies**: Contact embassies of your target countries
+
+**Application Tips:**
+
+- Start early (many deadlines are 6-12 months before studies begin)
+- Read eligibility criteria carefully
+- Tailor each application to the specific scholarship
+- Write compelling essays that tell your unique story
+- Get strong recommendation letters
+- Meet all deadlines
+- Apply to multiple scholarships to increase your chances
+
+**Common Application Requirements:**
+- Academic transcripts
+- Personal statement or essay
+- Letters of recommendation
+- Financial need documentation
+- Proof of admission (sometimes)
+- Interview (for competitive scholarships)`,
+      },
+      {
+        id: "pre-departure-checklist",
+        title: "Pre-Departure Checklist",
+        description: "Everything you need to do before leaving for your studies",
+        content: `Preparing to study abroad requires careful planning. Use this checklist to ensure you're ready:
+
+**Documents (Keep originals and copies):**
+- ✓ Valid passport and student visa
+- ✓ University acceptance letter
+- ✓ Academic transcripts and certificates
+- ✓ Health insurance documents
+- ✓ Flight tickets and travel itinerary
+- ✓ Accommodation confirmation
+- ✓ Financial documents
+- ✓ Emergency contact information
+
+**Financial Preparation:**
+- ✓ Set up international bank account or research banking options
+- ✓ Inform your bank about travel plans
+- ✓ Exchange currency or set up currency exchange
+- ✓ Arrange for money transfer methods
+- ✓ Budget for initial expenses (accommodation deposit, groceries, etc.)
+
+**Health and Insurance:**
+- ✓ Complete required medical examinations
+- ✓ Get necessary vaccinations
+- ✓ Purchase comprehensive health insurance
+- ✓ Bring prescription medications (with doctor's note)
+- ✓ Get dental and eye check-ups before leaving
+
+**Accommodation:**
+- ✓ Confirm accommodation booking
+- ✓ Understand rental agreement terms
+- ✓ Arrange for key collection
+- ✓ Research local area and transportation
+
+**Academic Preparation:**
+- ✓ Register for courses (if possible)
+- ✓ Review course requirements and reading lists
+- ✓ Set up university email account
+- ✓ Download necessary software and apps
+
+**Personal Items:**
+- ✓ Pack appropriate clothing for the climate
+- ✓ Bring important personal items (photos, keepsakes)
+- ✓ Pack adapters for electronics
+- ✓ Bring essential toiletries (some may be hard to find)
+
+**Communication:**
+- ✓ Set up international phone plan or local SIM card
+- ✓ Download communication apps (WhatsApp, Skype, etc.)
+- ✓ Share your contact information with family
+- ✓ Join university social media groups
+
+**Final Steps:**
+- ✓ Confirm flight details
+- ✓ Arrange airport pickup or transportation
+- ✓ Notify family of arrival time
+- ✓ Pack luggage (check airline weight limits)
+- ✓ Get a good night's sleep before travel!`,
+      },
+      {
+        id: "living-abroad-tips",
+        title: "Living Abroad Tips",
+        description: "Practical advice for adjusting to life in a new country",
+        content: `Adjusting to life in a new country can be challenging but also incredibly rewarding. Here are tips to help you thrive:
+
+**Cultural Adjustment:**
+
+**1. Be Open-Minded**
+- Embrace cultural differences
+- Learn about local customs and traditions
+- Be patient with yourself during the adjustment period
+- Remember that culture shock is normal and temporary
+
+**2. Build a Support Network**
+- Connect with other international students
+- Join student clubs and organizations
+- Attend university orientation events
+- Find a mentor or advisor
+
+**3. Learn the Language**
+- Practice the local language daily
+- Don't be afraid to make mistakes
+- Use language exchange programs
+- Watch local TV shows and movies
+
+**Practical Living Tips:**
+
+**1. Budget Management**
+- Track your expenses carefully
+- Cook at home to save money
+- Look for student discounts
+- Use public transportation
+- Find part-time work if allowed (check visa restrictions)
+
+**2. Health and Wellness**
+- Register with a local doctor
+- Understand your health insurance coverage
+- Maintain a healthy lifestyle
+- Exercise regularly
+- Get enough sleep
+
+**3. Safety**
+- Learn about safe areas in your city
+- Keep emergency numbers handy
+- Be aware of your surroundings
+- Keep important documents secure
+- Have a backup plan for emergencies
+
+**Academic Success:**
+
+- Attend all classes and participate actively
+- Build relationships with professors
+- Use university resources (libraries, study centers)
+- Form study groups
+- Manage your time effectively
+- Don't hesitate to ask for help
+
+**Making the Most of Your Experience:**
+
+- Travel and explore your new country
+- Try local foods
+- Attend cultural events
+- Keep a journal of your experiences
+- Stay connected with home but also immerse yourself locally
+- Take photos and document your journey`,
+      },
+      {
+        id: "academic-success",
+        title: "Academic Success",
+        description: "Strategies for excelling in your international studies",
+        content: `Success in international universities requires adapting to new academic systems and expectations. Here's how to excel:
+
+**Understanding the Academic System:**
+
+**1. Different Teaching Styles**
+- Lectures may be more interactive than you're used to
+- Independent study is often emphasized
+- Critical thinking is highly valued
+- Class participation is usually important
+
+**2. Assessment Methods**
+- Multiple assessment types (essays, exams, presentations, group projects)
+- Continuous assessment throughout the semester
+- Final exams may carry significant weight
+- Plagiarism is taken very seriously
+
+**Study Strategies:**
+
+**1. Time Management**
+- Use a planner or digital calendar
+- Break large tasks into smaller ones
+- Set specific study goals
+- Balance study time with rest and social activities
+- Avoid procrastination
+
+**2. Effective Note-Taking**
+- Develop your own note-taking system
+- Review notes regularly
+- Use visual aids (diagrams, mind maps)
+- Summarize key points after each class
+
+**3. Research Skills**
+- Learn to use university library resources
+- Understand academic databases
+- Develop critical reading skills
+- Learn proper citation methods (APA, MLA, etc.)
+
+**4. Writing Skills**
+- Practice academic writing regularly
+- Understand essay structure and requirements
+- Use writing centers for feedback
+- Proofread carefully before submitting
+
+**Getting Help:**
+
+- **Office Hours**: Attend professor office hours regularly
+- **Study Groups**: Form or join study groups
+- **Tutoring Services**: Use university tutoring resources
+- **Academic Advisors**: Meet with advisors for guidance
+- **Writing Centers**: Get help with writing assignments
+
+**Maintaining Balance:**
+
+- Prioritize your health and wellbeing
+- Get adequate sleep (7-9 hours)
+- Exercise regularly
+- Maintain social connections
+- Take breaks when needed
+- Don't be too hard on yourself
+
+**Tips for International Students:**
+
+- Don't hesitate to ask questions if you don't understand
+- Build relationships with professors and classmates
+- Participate actively in class discussions
+- Seek help early if you're struggling
+- Remember that adjustment takes time`,
+      },
+    ],
   },
 };
 

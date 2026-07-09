@@ -46,7 +46,7 @@ export const HowItWorksSection = () => {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 items-stretch">
           {steps.map((step, index) => (
             <motion.div
               key={step.title}
@@ -54,22 +54,20 @@ export const HowItWorksSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: index * 0.1 }}
-              className="relative"
+              className="relative h-full"
             >
               {/* Connector line */}
               {index < steps.length - 1 && (
                 <div className="hidden lg:block absolute top-12 left-[60%] w-[80%] h-0.5 bg-gradient-to-r from-primary/30 to-transparent" />
               )}
 
-              <div className="bg-card rounded-2xl p-8 border border-border shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 relative">
+              <div className="bg-card rounded-2xl p-8 border border-border shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 relative h-full flex flex-col">
                 {/* Step number */}
-                <div className="absolute -top-4 -left-4 w-8 h-8 rounded-full bg-gradient-primary text-primary-foreground text-sm font-bold flex items-center justify-center shadow-lg">
+                <div className="absolute -top-6 -left-6 w-12 h-12 rounded-full bg-gradient-primary text-primary-foreground text-lg font-bold flex items-center justify-center shadow-lg">
                   {index + 1}
                 </div>
 
-                <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-6">
-                  <step.icon className="w-8 h-8 text-primary" />
-                </div>
+              
 
                 <h3 className="text-xl font-bold text-foreground mb-3">{step.title}</h3>
                 <p className="text-muted-foreground">{step.description}</p>

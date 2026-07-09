@@ -95,6 +95,16 @@
 }
 
 @layer base {
+  html {
+    font-size: 17px; /* Bump global base from ~16px to 17px */
+  }
+
+  @media (min-width: 768px) {
+    html {
+      font-size: 18px; /* Larger base on md+ screens for improved readability */
+    }
+  }
+
   * {
     @apply border-border;
   }

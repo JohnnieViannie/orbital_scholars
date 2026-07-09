@@ -44,9 +44,9 @@ const Donate = () => {
 
             <div className="grid md:grid-cols-3 gap-6 mb-12">
               {[
-                { icon: Users, title: "Students Supported", value: "10,000+", desc: "Students helped to date" },
-                { icon: GraduationCap, title: "Scholarships", value: "$5M+", desc: "In scholarships secured" },
-                { icon: Globe, title: "Countries", value: "60+", desc: "Global reach" },
+                { icon: Users, title: "Students Supported", value: "100+", desc: "Students helped across Africa" },
+                { icon: GraduationCap, title: "Global Universities", value: "50+", desc: "Partner universities worldwide" },
+                { icon: Globe, title: "Countries", value: "10+", desc: "Alumni in UK, USA, Canada, China, Europe, India and Asia" },
               ].map((stat, index) => {
                 const Icon = stat.icon;
                 return (
@@ -70,6 +70,40 @@ const Donate = () => {
                   </motion.div>
                 );
               })}
+            </div>
+
+            <div className="mb-12">
+              <h3 className="text-2xl font-bold text-foreground mb-6 text-center">Why Donors Partner With Us</h3>
+              <div className="grid md:grid-cols-2 gap-6 mb-8">
+                {[
+                  "We reach underserved youth with high potential",
+                  "We provide measurable outcomes",
+                  "We operate with transparency and accountability",
+                  "We build long-term pathways for economic mobility",
+                ].map((reason, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                  >
+                    <Card className="border-border/50 h-full">
+                      <CardContent className="p-6">
+                        <div className="flex items-start gap-4">
+                          <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-1">
+                            <Heart className="w-4 h-4 text-primary" />
+                          </div>
+                          <p className="text-foreground">{reason}</p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
+                ))}
+              </div>
+              <p className="text-center text-lg text-muted-foreground mb-8">
+                Orbit Scholars is not just preparing students for university — we are preparing leaders for Africa's future.
+              </p>
             </div>
 
             <Card className="border-border/50">

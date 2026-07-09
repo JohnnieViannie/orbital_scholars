@@ -6,39 +6,57 @@ import { Button } from "@/components/ui/button";
 const universities = [
   {
     id: 1,
-    name: "University of Oxford",
-    location: "Oxford, UK",
-    rating: 4.9,
-    programs: 350,
-    image: "img_5.png",
+    name: "University of British Columbia",
+    location: "Vancouver, Canada",
+    rating: 4.8,
+    programs: 300,
+    image: "/img_1.png",
     featured: true,
   },
   {
     id: 2,
-    name: "Harvard University",
-    location: "Cambridge, USA",
+    name: "University of Edinburgh",
+    location: "Edinburgh, UK",
     rating: 4.9,
-    programs: 400,
-    image: "https://images.unsplash.com/photo-1562774053-701939374585?w=600&auto=format&fit=crop",
+    programs: 350,
+    image: "/img_2.png",
     featured: true,
   },
   {
     id: 3,
-    name: "Tsinghua University",
-    location: "Beijing, China",
-    rating: 4.8,
+    name: "University of Liverpool",
+    location: "Liverpool, UK",
+    rating: 4.7,
     programs: 280,
-    image: "img_6.png",
-    featured: false,
+    image: "/img_3.png",
+    featured: true,
   },
   {
     id: 4,
-    name: "University of Toronto",
-    location: "Toronto, Canada",
-    rating: 4.7,
-    programs: 320,
-    image: "https://images.unsplash.com/photo-1569098644584-210bcd375b59?w=600&auto=format&fit=crop",
-    featured: false,
+    name: "Simon Fraser University",
+    location: "Burnaby, Canada",
+    rating: 4.6,
+    programs: 250,
+    image: "/img_4.png",
+    featured: true,
+  },
+  {
+    id: 5,
+    name: "Marwadi University",
+    location: "Gujarat, India",
+    rating: 4.5,
+    programs: 200,
+    image: "/img_5.png",
+    featured: true,
+  },
+  {
+    id: 6,
+    name: "RK University",
+    location: "Gujarat, India",
+    rating: 4.5,
+    programs: 180,
+    image: "/img_6.png",
+    featured: true,
   },
 ];
 
@@ -61,15 +79,10 @@ export const FeaturedUniversities = () => {
               Featured Universities
             </h2>
           </div>
-          <Link to="/services?tab=universities">
-            <Button variant="outline" className="group">
-              View All Universities
-              <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Button>
-          </Link>
+         
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {universities.map((uni, index) => (
             <motion.div
               key={uni.id}

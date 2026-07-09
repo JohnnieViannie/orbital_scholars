@@ -259,9 +259,10 @@ const Dashboard = () => {
             {/* About Tab */}
             <TabsContent value="about">
               <div className="grid gap-6">
+                {/* Hero & Who We Are */}
                 <Card className="border-border/50">
                   <CardHeader>
-                    <CardTitle>About Page Content</CardTitle>
+                    <CardTitle>Hero & Introduction</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <div>
@@ -280,6 +281,23 @@ const Dashboard = () => {
                       />
                     </div>
                     <div>
+                      <label className="block text-sm font-medium text-foreground mb-2">Who We Are</label>
+                      <Textarea
+                        value={content.about.whoWeAre}
+                        onChange={(e) => updateContent('about', { whoWeAre: e.target.value })}
+                        rows={4}
+                      />
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Mission & Vision */}
+                <Card className="border-border/50">
+                  <CardHeader>
+                    <CardTitle>Mission & Vision</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
                       <label className="block text-sm font-medium text-foreground mb-2">Mission</label>
                       <Textarea
                         value={content.about.missionText}
@@ -292,6 +310,258 @@ const Dashboard = () => {
                       <Textarea
                         value={content.about.visionText}
                         onChange={(e) => updateContent('about', { visionText: e.target.value })}
+                        rows={3}
+                      />
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Our Story & Approach */}
+                <Card className="border-border/50">
+                  <CardHeader>
+                    <CardTitle>Our Story & Approach</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium text-foreground mb-2">Our Story</label>
+                      <Textarea
+                        value={content.about.ourStory}
+                        onChange={(e) => updateContent('about', { ourStory: e.target.value })}
+                        rows={4}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-foreground mb-2">Our Approach</label>
+                      <Textarea
+                        value={content.about.ourApproach}
+                        onChange={(e) => updateContent('about', { ourApproach: e.target.value })}
+                        rows={4}
+                      />
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Core Programs */}
+                <Card className="border-border/50">
+                  <CardHeader className="flex flex-row items-center justify-between">
+                    <CardTitle>Core Programs</CardTitle>
+                    <Button
+                      size="sm"
+                      onClick={() => {
+                        const newProgram = {
+                          title: "New Program",
+                          description: "Program description",
+                          icon: "BookOpen",
+                        };
+                        updateContent('about', {
+                          corePrograms: [...content.about.corePrograms, newProgram],
+                        });
+                      }}
+                    >
+                      <Plus className="w-4 h-4 mr-1" /> Add
+                    </Button>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {content.about.corePrograms.map((program, index) => (
+                      <div key={index} className="p-4 rounded-xl border border-border/50 space-y-3">
+                        <div className="flex items-center justify-between">
+                          <Badge variant="outline">{program.icon}</Badge>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="text-destructive hover:text-destructive"
+                            onClick={() => {
+                              updateContent('about', {
+                                corePrograms: content.about.corePrograms.filter((_, i) => i !== index),
+                              });
+                            }}
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </div>
+                        <Input
+                          placeholder="Program Title"
+                          value={program.title}
+                          onChange={(e) => {
+                            const updated = [...content.about.corePrograms];
+                            updated[index] = { ...updated[index], title: e.target.value };
+                            updateContent('about', { corePrograms: updated });
+                          }}
+                        />
+                        <Textarea
+                          placeholder="Program Description"
+                          value={program.description}
+                          onChange={(e) => {
+                            const updated = [...content.about.corePrograms];
+                            updated[index] = { ...updated[index], description: e.target.value };
+                            updateContent('about', { corePrograms: updated });
+                          }}
+                          rows={2}
+                        />
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+
+                {/* Impact */}
+                <Card className="border-border/50">
+                  <CardHeader className="flex flex-row items-center justify-between">
+                    <CardTitle>Our Impact</CardTitle>
+                    <Button
+                      size="sm"
+                      onClick={() => {
+                        updateContent('about', {
+                          impactPoints: [...content.about.impactPoints, "New impact point"],
+                        });
+                      }}
+                    >
+                      <Plus className="w-4 h-4 mr-1" /> Add Point
+                    </Button>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium text-foreground mb-2">Impact Description</label>
+                      <Textarea
+                        value={content.about.ourImpact}
+                        onChange={(e) => updateContent('about', { ourImpact: e.target.value })}
+                        rows={3}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="block text-sm font-medium text-foreground mb-2">Impact Points</label>
+                      {content.about.impactPoints.map((point, index) => (
+                        <div key={index} className="flex items-center gap-2">
+                          <Input
+                            value={point}
+                            onChange={(e) => {
+                              const updated = [...content.about.impactPoints];
+                              updated[index] = e.target.value;
+                              updateContent('about', { impactPoints: updated });
+                            }}
+                          />
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="text-destructive"
+                            onClick={() => {
+                              updateContent('about', {
+                                impactPoints: content.about.impactPoints.filter((_, i) => i !== index),
+                              });
+                            }}
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Values */}
+                <Card className="border-border/50">
+                  <CardHeader className="flex flex-row items-center justify-between">
+                    <CardTitle>Our Values</CardTitle>
+                    <Button
+                      size="sm"
+                      onClick={() => {
+                        const newValue = {
+                          title: "New Value",
+                          description: "Value description",
+                          icon: "Heart",
+                        };
+                        updateContent('about', {
+                          values: [...content.about.values, newValue],
+                        });
+                      }}
+                    >
+                      <Plus className="w-4 h-4 mr-1" /> Add
+                    </Button>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {content.about.values.map((value, index) => (
+                      <div key={index} className="p-4 rounded-xl border border-border/50 space-y-3">
+                        <div className="flex items-center justify-between">
+                          <Badge variant="outline">{value.icon}</Badge>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="text-destructive hover:text-destructive"
+                            onClick={() => {
+                              updateContent('about', {
+                                values: content.about.values.filter((_, i) => i !== index),
+                              });
+                            }}
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </div>
+                        <Input
+                          placeholder="Value Title"
+                          value={value.title}
+                          onChange={(e) => {
+                            const updated = [...content.about.values];
+                            updated[index] = { ...updated[index], title: e.target.value };
+                            updateContent('about', { values: updated });
+                          }}
+                        />
+                        <Textarea
+                          placeholder="Value Description"
+                          value={value.description}
+                          onChange={(e) => {
+                            const updated = [...content.about.values];
+                            updated[index] = { ...updated[index], description: e.target.value };
+                            updateContent('about', { values: updated });
+                          }}
+                          rows={2}
+                        />
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+
+                {/* Why We Exist & Commitment */}
+                <Card className="border-border/50">
+                  <CardHeader>
+                    <CardTitle>Purpose & Commitment</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium text-foreground mb-2">Why We Exist</label>
+                      <Textarea
+                        value={content.about.whyWeExist}
+                        onChange={(e) => updateContent('about', { whyWeExist: e.target.value })}
+                        rows={4}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-foreground mb-2">Commitment to Students & Parents</label>
+                      <Textarea
+                        value={content.about.commitment}
+                        onChange={(e) => updateContent('about', { commitment: e.target.value })}
+                        rows={4}
+                      />
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* CTA */}
+                <Card className="border-border/50">
+                  <CardHeader>
+                    <CardTitle>Call to Action</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium text-foreground mb-2">CTA Title</label>
+                      <Input
+                        value={content.about.ctaTitle}
+                        onChange={(e) => updateContent('about', { ctaTitle: e.target.value })}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-foreground mb-2">CTA Text</label>
+                      <Textarea
+                        value={content.about.ctaText}
+                        onChange={(e) => updateContent('about', { ctaText: e.target.value })}
                         rows={3}
                       />
                     </div>
